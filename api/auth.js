@@ -3,15 +3,24 @@
 //                       POST /api/auth?accion=google  → { credential } (ID token de Google) → crea la cookie de sesión
 //                       POST /api/auth?accion=salir   → cierra la sesión
 // Variables: GOOGLE_CLIENT_ID (público), SESSION_SECRET (32+ caracteres), REQUIERE_CUENTA=1 (opcional: exige sesión para comprar).
+const crypto = require('crypto');
 const sesion = require('../lib/sesion');
 const { verificarCredencial } = require('../lib/google');
 const usuarios = require('../lib/usuarios');
 const { configurado } = require('../lib/almacen');
 const { limitar } = require('../lib/cache');
 
-const publico = (u, g) => ({ nombre: u.nombre || '', nombres: u.nombres || '', apellidos: u.apellidos || '', email: u.email || '', foto: (g && g.foto_v) ? '/api/auth?accion=foto&v=' + g.foto_v : (u.foto || ''), foto_propia: !!(g && g.foto_v) });
+const publico = (u, g) => ({ nombre: u.nombre || '', nombres: u.nombres || '', apellidos: u.apellidos || '', email: u.email || '', telefono: u.telefono || (g && g.perfil && g.perfil.telefono) || '', verificado_wa: !!u.verificado_wa, foto: (g && g.foto_v) ? '/api/auth?accion=foto&v=' + g.foto_v : (u.foto || ''), foto_propia: !!(g && g.foto_v) });
 const FOTO_MAX = 120 * 1024; // bytes ya decodificados; el navegador envía ~320 px en JPEG (≈ 30 KB)
 const limpiarTxt = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
+const normalizarTelVe = (v) => {
+  let d = String(v == null ? '' : v).replace(/\D/g, '');
+  if (d.startsWith('58') && d.length === 12) d = '0' + d.slice(2);
+  if (!/^0(412|414|416|424|426)\d{7}$/.test(d)) return null;
+  return { digitos: d, formato: d.slice(0, 4) + '-' + d.slice(4) };
+};
+const NOMBRE_VE_OK = /^[\p{L}\p{M}' .-]{2,50}$/u;
+const waTienda = () => String(process.env.WHATSAPP_TIENDA || '584245474761').replace(/\D/g, '') || '584245474761';
 
 module.exports = async (req, res, deps = {}) => {
   res.setHeader('Cache-Control', 'no-store');
@@ -25,7 +34,7 @@ module.exports = async (req, res, deps = {}) => {
     const s = sesion.leer(req); let perfil = null, g = null;
     if (s && configurado()) { try { g = await usuarios.obtenerUsuario(s.sub); perfil = (g && g.perfil) || null; } catch (e) { /* sin perfil guardado */ } }
     return res.status(200).json({ ok: true, usuario: s ? publico(s, g) : null, perfil, requiere_cuenta: process.env.REQUIERE_CUENTA === '1' && habilitado,
-      google_client_id: habilitado ? clientId : null, mis_pedidos: configurado() });
+      google_client_id: habilitado ? clientId : null, whatsapp_auth: sesion.configurado(), whatsapp_tienda: waTienda(), mis_pedidos: configurado() });
   }
   if (req.method === 'GET' && accion === 'foto') { // la foto propia solo la ve su dueño (la identifica la cookie de sesión)
     const s = sesion.leer(req); if (!s) return res.status(401).json({ message: 'Inicia sesión.' });
@@ -61,6 +70,59 @@ module.exports = async (req, res, deps = {}) => {
       const g = (await usuarios.obtenerUsuario(s.sub)) || {}; const perfil = { ...(g.perfil || {}), nombre, apellido, telefono, direccion };
       await usuarios.guardarPerfil(s.sub, perfil); return res.status(200).json({ ok: true, perfil });
     } catch (e) { return res.status(503).json({ message: 'No pudimos guardar. Inténtalo de nuevo en un momento.' }); }
+  }
+  if (accion === 'registro-movil') {
+    if (!sesion.configurado()) return res.status(503).json({ message: 'El inicio de sesión móvil no está disponible por ahora.' });
+    const b = req.body || {};
+    const modo = b.modo === 'login' ? 'login' : 'registro';
+    const tel = normalizarTelVe(b.telefono);
+    if (!tel) return res.status(400).json({ message: 'Ingresa un celular venezolano válido (0412, 0414, 0416, 0424 o 0426 + 7 dígitos).' });
+    const sub = 'wa:' + tel.digitos;
+    let nombre = limpiarTxt(b.nombre, 50), apellido = limpiarTxt(b.apellido, 50);
+    if (modo === 'login' && configurado()) {
+      try {
+        const previo = await usuarios.obtenerUsuario(sub);
+        if (previo) {
+          nombre = nombre || previo.nombres || (previo.perfil && previo.perfil.nombre) || '';
+          apellido = apellido || previo.apellidos || (previo.perfil && previo.perfil.apellido) || '';
+        }
+      } catch (e) { /* sigue con los datos ingresados */ }
+    }
+    if (modo === 'registro' && (!NOMBRE_VE_OK.test(nombre) || !NOMBRE_VE_OK.test(apellido))) {
+      return res.status(400).json({ message: 'Escribe tu nombre y apellido válidos para registrarte.' });
+    }
+    if (modo === 'login' && (!nombre || !apellido)) {
+      if (!nombre) nombre = 'Cliente';
+      if (!apellido) apellido = 'Nexovia';
+    }
+    const codigo = 'NX-' + String(crypto.randomInt(100000, 999999));
+    const reto = sesion.firmar({ sub, tipo: 'wa_reto', tel: tel.formato, tel_dig: tel.digitos, nombre, apellido, cod: codigo }, 600);
+    if (!reto) return res.status(503).json({ message: 'No pudimos generar tu código de confirmación.' });
+    const msgWa = `Hola Nexovia Store 👋 Confirmo mi ${modo === 'login' ? 'ingreso' : 'registro'} en la app.\nNombre: ${nombre} ${apellido}\nTeléfono: ${tel.formato}\nCódigo: ${codigo}`;
+    const whatsapp_url = `https://wa.me/${waTienda()}?text=${encodeURIComponent(msgWa)}`;
+    return res.status(200).json({ ok: true, codigo, telefono: tel.formato, whatsapp_url, reto });
+  }
+  if (accion === 'confirmar-movil') {
+    if (!sesion.configurado()) return res.status(503).json({ message: 'El inicio de sesión móvil no está disponible por ahora.' });
+    const b = req.body || {};
+    const d = sesion.verificar(String(b.reto || ''));
+    if (!d || d.tipo !== 'wa_reto' || !d.sub) return res.status(401).json({ message: 'El código expiró o no es válido. Solicita uno nuevo.' });
+    const cod = String(b.codigo || '').trim().toUpperCase();
+    const a = Buffer.from(cod), c = Buffer.from(String(d.cod || ''));
+    if (a.length !== c.length || !crypto.timingSafeEqual(a, c)) return res.status(401).json({ message: 'Código incorrecto. Verifica el código enviado por WhatsApp.' });
+    const nombreCompleto = `${d.nombre} ${d.apellido}`.trim();
+    const u = { sub: d.sub, email: '', nombre: nombreCompleto, nombres: d.nombre, apellidos: d.apellido, telefono: d.tel, verificado_wa: true, foto: '' };
+    if (!sesion.poner(req, res, u)) return res.status(503).json({ message: 'No pudimos iniciar sesión.' });
+    let g = null;
+    try {
+      await usuarios.guardarUsuario(u);
+      g = await usuarios.obtenerUsuario(u.sub);
+      const previoPerfil = (g && g.perfil) || {};
+      const nuevoPerfil = { ...previoPerfil, nombre: previoPerfil.nombre || d.nombre, apellido: previoPerfil.apellido || d.apellido, telefono: d.tel };
+      await usuarios.guardarPerfil(u.sub, nuevoPerfil);
+      g = await usuarios.obtenerUsuario(u.sub);
+    } catch (e) { console.error(JSON.stringify({ nivel: 'AVISO', code: 'USUARIO_WA_NO_GUARDADO' })); }
+    return res.status(200).json({ ok: true, usuario: publico(u, g), perfil: (g && g.perfil) || { nombre: d.nombre, apellido: d.apellido, telefono: d.tel } });
   }
   if (accion === 'google') {
     if (!habilitado) return res.status(503).json({ message: 'El inicio de sesión no está disponible por ahora.' });
