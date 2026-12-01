@@ -39,6 +39,11 @@
       "id": "cuidado-personal",
       "nombre": "Cuidado Personal",
       "icono": "care"
+    },
+    {
+      "id": "bebes",
+      "nombre": "Bebés",
+      "icono": "baby"
     }
   ],
   "productos": [
