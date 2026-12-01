@@ -572,8 +572,11 @@ dialog.lb::backdrop{background:rgba(10,16,20,.75);-webkit-backdrop-filter:blur(8
 .nx-toast{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);z-index:90;background:#1B2A33;color:#fff;padding:11px 18px;border-radius:999px;font-size:13.5px;font-weight:700;box-shadow:0 10px 28px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .2s var(--ease),transform .2s var(--ease);max-width:calc(100vw - 32px);text-align:center}
 .nx-toast.on{opacity:1;transform:translate(-50%,0)}
 @media (max-width:900px){.nx-toast{bottom:max(76px,calc(env(safe-area-inset-bottom,0px) + 68px))}}
-.vthumbs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.vt{font:inherit;display:flex;flex-direction:column;gap:6px;align-items:center;padding:6px;border-radius:12px;border:2px solid var(--line);background:var(--field);color:var(--ink);cursor:pointer;font-size:12px;font-weight:600;line-height:1.25;text-align:center}
+.vthumbs{display:flex;flex-wrap:nowrap;gap:10px;margin-top:10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;padding-bottom:6px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.vthumbs::-webkit-scrollbar{height:6px}
+.vthumbs::-webkit-scrollbar-thumb{background:var(--line);border-radius:999px}
+.fi-g>div{min-width:0}
+.vt{flex:0 0 92px;min-width:92px;scroll-snap-align:start;font:inherit;display:flex;flex-direction:column;gap:6px;align-items:center;padding:6px;border-radius:12px;border:2px solid var(--line);background:var(--field);color:var(--ink);cursor:pointer;font-size:12px;font-weight:600;line-height:1.25;text-align:center}
 .vt img{width:100%;aspect-ratio:1;object-fit:contain;background:var(--hdr);border-radius:8px}.vt[aria-pressed="true"]{border-color:var(--coral)}
 .vprev{display:flex;gap:12px;align-items:center;margin-top:8px}.vprev img{width:72px;height:72px;border-radius:8px;object-fit:contain;background:var(--hdr);flex:none}.vprev img[hidden]{display:none}
 .carac{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -826,6 +829,44 @@ html[data-vista="app"][data-app-estado="autenticado"] .app-guest-btn-hdr{display
 .app-guest-btn-hdr{border:1.5px solid var(--coral);background:rgba(237,127,97,.12);color:var(--coral-tx);font:inherit;font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .app-guest-cta{margin-top:14px;padding:14px;border:1.5px solid var(--coral);border-radius:14px;background:var(--cream);display:grid;gap:8px;text-align:center}
 .app-guest-cta b{font-size:15px;color:var(--head)}.app-guest-cta span{font-size:13px;color:var(--muted)}
+.app-g-bar{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;box-sizing:border-box;padding:12px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--field);color:var(--head);font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(20,35,46,.07);transition:border-color .15s,background-color .15s,transform .15s}
+.app-g-bar:hover{border-color:#4285F4;background:var(--cream)}
+.app-g-bar:active{transform:scale(.98)}
+.app-g-wrap{display:grid;gap:8px}
+/* ===== Carrito de compras ===== */
+.cart-btn{all:unset;cursor:pointer;position:relative;display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 12px;border-radius:14px;border:1px solid var(--line);background:var(--glass);color:var(--head);font:inherit;font-size:13px;font-weight:700;box-shadow:0 5px 15px rgba(20,35,46,.06);transition:border-color .18s,background-color .18s,transform .15s;flex:none}
+.cart-btn:hover{border-color:var(--coral);background:var(--field);transform:translateY(-2px)}
+.cart-btn:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.cart-cnt{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--coral);color:#fff;font-size:11.5px;font-weight:800;display:inline-grid;place-items:center;line-height:1}
+.cart-cnt[data-n="0"]{background:var(--muted);opacity:.75}
+@media(max-width:520px){.cart-btn{height:40px;padding:0 10px;border-radius:13px}.cart-btn .cart-tx{display:none}}
+.mnav .mnav-c{position:relative}
+.mnav .mnav-b{position:absolute;top:2px;right:calc(50% - 20px);min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--coral);color:#fff;font-size:10px;font-weight:800;display:inline-grid;place-items:center;line-height:1}
+.mnav .mnav-b[data-n="0"]{display:none}
+.acts-buy{display:grid;grid-template-columns:1fr;gap:8px;margin-top:auto}
+.acts-buy .acts{margin-top:0}
+.btn.cart-add{background:transparent;color:var(--head);border:1.5px solid var(--head);padding:11px 12px}
+.btn.cart-add:hover{background:var(--head);color:var(--hdr)}
+.cart-list{display:grid;gap:12px;margin:0 0 16px}
+.cart-item{display:grid;grid-template-columns:68px minmax(0,1fr);gap:12px;align-items:start;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--cream)}
+.cart-item img{width:68px;height:68px;object-fit:contain;border-radius:10px;background:var(--hdr)}
+.cart-item-b{min-width:0;display:grid;gap:6px}
+.cart-item-b b{font-size:14.5px;color:var(--head);line-height:1.25}
+.cart-item-b select{width:100%;font:inherit;font-size:13px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink)}
+.cart-item-ft{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cart-qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--field)}
+.cart-qty button{all:unset;cursor:pointer;width:30px;height:30px;display:grid;place-items:center;font-weight:800;font-size:16px;color:var(--head)}
+.cart-qty button:hover{background:rgba(237,127,97,.12)}
+.cart-qty span{min-width:26px;text-align:center;font-size:13.5px;font-weight:700}
+.cart-rm{all:unset;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--muted);text-decoration:underline}
+.cart-rm:hover{color:var(--err)}
+.cart-tot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:var(--cream);border:1.5px solid var(--line);margin-bottom:14px}
+.cart-tot strong{display:block;font-size:21px;color:var(--head)}.cart-tot small{display:block;font-size:12.5px;color:var(--muted)}
+.cart-ft{display:grid;grid-template-columns:auto 1fr;gap:10px}
+@media(max-width:460px){.cart-ft{grid-template-columns:1fr}}
+.co-cart-list{list-style:none;margin:8px 0 0;padding:8px 0 0;border-top:1px dashed var(--line);display:grid;gap:4px;font-size:13px;color:var(--ink)}
+.co-cart-list[hidden]{display:none}
+.co-cart-list li{display:flex;justify-content:space-between;gap:10px}
 </style>
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
@@ -851,7 +892,10 @@ html[data-vista="app"][data-app-estado="autenticado"] .app-guest-btn-hdr{display
 </div>
 <div class="app-panel" id="app-panel-in" role="tabpanel" aria-labelledby="app-tab-in">
 <div class="aviso-iab" id="app-iab-in" hidden><b>Ábrelo en Chrome o Safari.</b> Google no permite iniciar sesión dentro de Instagram, TikTok o WhatsApp.<button class="btn alt" type="button" id="app-copy-in">Copiar enlace</button></div>
-<div id="app-g-in" class="g-btn"></div>
+<div class="app-g-wrap" id="app-g-wrap-in">
+<button type="button" class="app-g-bar" id="app-g-bar-in"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.9 1.5l2.7-2.6C16.9 3.3 14.7 2.4 12 2.4 6.7 2.4 2.4 6.7 2.4 12s4.3 9.6 9.6 9.6c5.5 0 9.2-3.9 9.2-9.4 0-.6-.1-1.1-.2-1.6H12z"/><path fill="#4285F4" d="M21.2 12.2c0-.6-.1-1.1-.2-1.6H12v3.9h5.5c-.3 1.4-1.1 2.5-2.3 3.3l3.5 2.7c2.1-1.9 2.5-4.7 2.5-8.3z"/><path fill="#FBBC05" d="M6.4 14.3A5.8 5.8 0 0 1 6 12c0-.8.1-1.6.4-2.3L2.8 7A9.6 9.6 0 0 0 2.4 12c0 1.6.4 3.1 1 4.4l3-2.1z"/><path fill="#34A853" d="M12 21.6c2.6 0 4.8-.9 6.4-2.4l-3.5-2.7c-.9.6-2 1-2.9 1-2.6 0-4.8-1.7-5.6-4.1l-3.1 2.4c1.6 3.4 5 5.8 8.7 5.8z"/></svg><span>Iniciar sesión con Google</span></button>
+<div id="app-g-in" class="g-btn" hidden></div>
+</div>
 <div class="app-div">o ingresa con tu celular venezolano</div>
 <form class="app-form" id="app-in-f" novalidate>
 <label>Teléfono celular<input id="app-in-tel" type="tel" inputmode="tel" maxlength="20" placeholder="0412-1234567" autocomplete="tel" required><span class="app-hint">Operadoras válidas: 0412, 0414, 0416, 0424 o 0426</span></label>
@@ -859,14 +903,17 @@ html[data-vista="app"][data-app-estado="autenticado"] .app-guest-btn-hdr{display
 </form>
 </div>
 <div class="app-panel" id="app-panel-reg" role="tabpanel" aria-labelledby="app-tab-reg" hidden>
+<div class="app-g-wrap" id="app-g-wrap-reg">
+<button type="button" class="app-g-bar" id="app-g-bar-reg"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.9 1.5l2.7-2.6C16.9 3.3 14.7 2.4 12 2.4 6.7 2.4 2.4 6.7 2.4 12s4.3 9.6 9.6 9.6c5.5 0 9.2-3.9 9.2-9.4 0-.6-.1-1.1-.2-1.6H12z"/><path fill="#4285F4" d="M21.2 12.2c0-.6-.1-1.1-.2-1.6H12v3.9h5.5c-.3 1.4-1.1 2.5-2.3 3.3l3.5 2.7c2.1-1.9 2.5-4.7 2.5-8.3z"/><path fill="#FBBC05" d="M6.4 14.3A5.8 5.8 0 0 1 6 12c0-.8.1-1.6.4-2.3L2.8 7A9.6 9.6 0 0 0 2.4 12c0 1.6.4 3.1 1 4.4l3-2.1z"/><path fill="#34A853" d="M12 21.6c2.6 0 4.8-.9 6.4-2.4l-3.5-2.7c-.9.6-2 1-2.9 1-2.6 0-4.8-1.7-5.6-4.1l-3.1 2.4c1.6 3.4 5 5.8 8.7 5.8z"/></svg><span>Continuar con Google</span></button>
+<div id="app-g-reg" class="g-btn" hidden></div>
+</div>
+<div class="app-div">o regístrate con tu celular venezolano</div>
 <form class="app-form" id="app-reg-f" novalidate>
 <label>Nombre<input id="app-reg-nom" type="text" maxlength="50" placeholder="Tu nombre" autocomplete="given-name" required></label>
 <label>Apellido<input id="app-reg-ape" type="text" maxlength="50" placeholder="Tu apellido" autocomplete="family-name" required></label>
 <label>Celular venezolano<input id="app-reg-tel" type="tel" inputmode="tel" maxlength="20" placeholder="0412-1234567" autocomplete="tel" required><span class="app-hint">Solo líneas móviles 0412, 0414, 0416, 0424 o 0426</span></label>
 <button type="submit" class="btn" id="app-reg-go">Registrarme y confirmar por WhatsApp</button>
 </form>
-<div class="app-div">o regístrate con Google</div>
-<div id="app-g-reg" class="g-btn"></div>
 </div>
 <div class="app-wa-box" id="app-wa-box" hidden>
 <b>Confirmación por WhatsApp</b>
@@ -897,6 +944,7 @@ html[data-vista="app"][data-app-estado="autenticado"] .app-guest-btn-hdr{display
 <div class="icons">
 <button class="app-guest-btn-hdr" type="button" id="app-btn-login" data-app-auth="in">Ingresar</button>
 <button class="acct" type="button" id="btn-cuenta" hidden aria-label="Mi cuenta"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span class="tx" id="cta-t">Ingresar</span></button>
+<button class="cart-btn" type="button" id="btn-cart" aria-label="Ver carrito de compras"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.2 10.5a2 2 0 0 0 2 1.5h7.8a2 2 0 0 0 2-1.5L21 7H6.2"/></svg><span class="cart-tx">Carrito</span><span class="cart-cnt" id="cart-cnt" data-n="0">0</span></button>
 <button class="menu-ico" type="button" id="btn-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="mob-menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar tema" title="Cambiar tema"><span aria-hidden="true">☾</span></button>
 </div></div></header>
@@ -1001,6 +1049,7 @@ html[data-vista="app"][data-app-estado="autenticado"] .app-guest-btn-hdr{display
 <nav class="mnav" aria-label="Navegación inferior">
 <a href="#pago-contra-entrega" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12 12 3l9 9M5 10v10h14V10"/></svg>Inicio</a>
 <a href="#productos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Productos</a>
+<a href="#carrito" id="mnav-cart" class="mnav-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.2 10.5a2 2 0 0 0 2 1.5h7.8a2 2 0 0 0 2-1.5L21 7H6.2"/></svg>Carrito<span class="mnav-b" id="mnav-cart-cnt" data-n="0">0</span></a>
 <a href="#comparador" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg>Comparar</a>
 <a href="#rastreo" data-rastreo><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Rastrear</a>
 </nav>
@@ -1086,11 +1135,16 @@ html[data-vista="app"][data-app-estado="autenticado"] .app-guest-btn-hdr{display
 <p class="msg" id="rs-msg" role="status" aria-live="polite"></p>
 <div id="rs-out" hidden></div></div></dialog>
 
+<dialog class="co cart-dlg" id="cart-dlg" aria-labelledby="cart-t">
+<div class="co-h"><h2 id="cart-t">Tu carrito de compras</h2><button class="x" type="button" id="cart-x" aria-label="Cerrar carrito">×</button></div>
+<div class="co-b" id="cart-b"></div>
+</dialog>
+
 <dialog class="co" id="co" aria-labelledby="co-t">
 <div class="co-h"><h2 id="co-t">Completa tu pedido</h2><button class="x" type="button" id="co-x" aria-label="Cerrar">×</button></div>
 <div class="co-b" id="co-form-wrap">
-<div class="sum"><div><b id="s-t"></b><small id="s-m">Pago Contra Entrega</small></div>
-<div class="qty" role="group" aria-label="Cantidad"><button type="button" id="q-" aria-label="Menos">−</button><output id="q-n" aria-live="polite">1</output><button type="button" id="q+" aria-label="Más">+</button></div>
+<div class="sum"><div><b id="s-t"></b><small id="s-m">Pago Contra Entrega</small><ul class="co-cart-list" id="co-cart-list" hidden></ul></div>
+<div class="qty" id="qty-box" role="group" aria-label="Cantidad"><button type="button" id="q-" aria-label="Menos">−</button><output id="q-n" aria-live="polite">1</output><button type="button" id="q+" aria-label="Más">+</button></div>
 <div class="tot"><small id="s-lbl">Total a pagar al recibir</small><strong id="s-usd"></strong><small id="s-ves"></small></div></div>
 <div class="co-g" id="co-g" hidden>
 <p class="co-gt"><b>Conecta tu cuenta de Google para confirmar tu pedido</b><span>Es un toque: llena tus datos aquí abajo y confirma. Guardamos tu código de compra en tu historial.</span></p>
@@ -1237,7 +1291,7 @@ function pintarGrid() {
   grid.setAttribute('aria-busy', 'false'); grid.innerHTML = l.length ? l.map((p) =>
     '<article class="card"><button type="button" class="img img-btn" data-ficha="' + esc(p.sku) + '" aria-label="Ver ficha de ' + esc(p.titulo) + '">' + (etiqueta(p) ? '<span class="tag">' + esc(etiqueta(p)) + '</span>' : '') + media(p) + '</button>' +
     '<h3><button type="button" class="tit-btn" data-ficha="' + esc(p.sku) + '">' + esc(p.titulo) + '</button></h3>' + precios(p) + '<p class="vchip">' + esc(CHIP_TXT) + '</p>' +
-    '<div class="acts"><button class="btn" type="button" data-buy="' + esc(p.sku) + '">Comprar ahora</button><button class="btn-link btn-sh" type="button" data-share-card="' + esc(p.sku) + '">' + ICO_SH + ' Compartir producto</button></div></article>'
+    '<div class="acts-buy"><div class="acts"><button class="btn" type="button" data-buy="' + esc(p.sku) + '">Comprar ahora</button><button class="btn cart-add" type="button" data-add-cart="' + esc(p.sku) + '">Agregar al carrito</button></div><button class="btn-link btn-sh" type="button" data-share-card="' + esc(p.sku) + '">' + ICO_SH + ' Compartir producto</button></div></article>'
   ).join('')
     : '<p class="grid-empty">No encontramos productos con esa búsqueda o categoría.</p>';
   if (grid) grid.scrollLeft = 0;
@@ -1256,7 +1310,7 @@ function pintarSemana() {
   $('wk-c').innerHTML = '<button type="button" class="img img-btn" data-ficha="' + esc(p.sku) + '" aria-label="Ver ficha de ' + esc(p.titulo) + '">' + media(p) + '</button><div><span class="wk-b">Producto de la semana</span><h3 id="wk-h"><button type="button" class="tit-btn" data-ficha="' + esc(p.sku) + '">' + esc(p.titulo) + '</button></h3>' +
     (p.usd_antes ? '<span class="save">Ahorras ' + ahorro(p) + ' % esta semana</span>' : '') +
     '<p class="desc" style="margin-left:0">' + esc(p.descripcion) + '</p><p class="why" style="margin-left:0"><b>¿Por qué comprarlo?</b> ' + esc(p.por_que) + '</p><ul class="ben" style="margin-left:0">' + lis(p.beneficios) + '</ul>' + precios(p) +
-    '<div class="acts"><button class="btn" type="button" data-buy="' + esc(p.sku) + '">Comprar ahora</button><button class="btn alt btn-sh" type="button" data-share-card="' + esc(p.sku) + '">' + ICO_SH + ' Compartir producto</button></div></div>';
+    '<div class="acts"><button class="btn" type="button" data-buy="' + esc(p.sku) + '">Comprar ahora</button><button class="btn cart-add" type="button" data-add-cart="' + esc(p.sku) + '">Agregar al carrito</button><button class="btn alt btn-sh" type="button" data-share-card="' + esc(p.sku) + '">' + ICO_SH + ' Compartir producto</button></div></div>';
 }
 let cmpCat = null, cmpManual = false;
 const catsCmp = () => categorias.filter((c) => productos.filter((p) => p.categoria === c.id).length >= 2);
@@ -1289,7 +1343,7 @@ function pintarCmp() {
   if (l.length < 2) { t.innerHTML = '<tbody><tr><td style="padding:22px">Elige al menos 2 productos de esta categoría para compararlos.</td></tr></tbody>'; return; }
   const keys = []; l.forEach((p) => Object.keys(p.specs || {}).forEach((k) => { if (!keys.includes(k)) keys.push(k); }));
   const minimo = Math.min.apply(null, l.map((p) => p.usd));
-  t.innerHTML = '<thead><tr><th scope="col"></th>' + l.map((p) => '<th scope="col"><div class="mini">' + media(p) + '</div><span class="ct">' + esc(p.titulo) + '</span><button class="btn sm" type="button" data-buy="' + esc(p.sku) + '">Comprar ahora</button></th>').join('') + '</tr></thead><tbody>' +
+  t.innerHTML = '<thead><tr><th scope="col"></th>' + l.map((p) => '<th scope="col"><div class="mini">' + media(p) + '</div><span class="ct">' + esc(p.titulo) + '</span><div style="display:grid;gap:6px"><button class="btn sm" type="button" data-buy="' + esc(p.sku) + '">Comprar ahora</button><button class="btn cart-add sm" type="button" data-add-cart="' + esc(p.sku) + '">Agregar al carrito</button></div></th>').join('') + '</tr></thead><tbody>' +
     '<tr><th scope="row">Precio</th>' + l.map((p) => '<td class="' + (p.usd === minimo ? 'best' : '') + '">' + usd(p.usd) + '<br><span style="color:var(--muted);font-weight:500">' + bs(p.usd) + '</span>' + (p.usd === minimo ? '<br>Más económico' : '') + '</td>').join('') + '</tr>' +
     keys.map((k) => '<tr><th scope="row">' + esc(k) + '</th>' + l.map((p) => '<td>' + esc((p.specs || {})[k] || '—') + '</td>').join('') + '</tr>').join('') +
     '<tr><th scope="row">Ventajas</th>' + l.map((p) => '<td><ul class="ben">' + lis(p.beneficios) + '</ul></td>').join('') + '</tr>' +
@@ -1328,7 +1382,7 @@ function fichaP(sku, completa, ir) {
   const dlg = $('fi'); dlg.classList.toggle('full', !!completa);
   const puedeCmp = productos.filter((x) => x.categoria === p.categoria).length >= 2;
   const pagos = '<ul class="pay"><li><b>Pago Contra Entrega:</b> pagas cuando recibes tu pedido.</li>' + (ANT_ON ? '<li><b>Pago Directo Anticipado:</b> pagas ahora (' + esc(metodos().map(([, m]) => m.nombre).join(', ')) + ') y despachamos al verificar tu pago.</li>' : '') + '</ul>';
-  const buy = '<div class="acts"><button class="btn" type="button" data-buy="' + esc(p.sku) + '">Comprar ahora</button></div><button class="btn alt btn-sh" type="button" data-share="' + esc(p.sku) + '" style="margin-top:10px;width:100%">' + ICO_SH + ' Compartir este producto</button>';
+  const buy = '<div class="acts"><button class="btn" type="button" data-buy="' + esc(p.sku) + '">Comprar ahora</button><button class="btn cart-add" type="button" data-add-cart="' + esc(p.sku) + '">Agregar al carrito</button></div><button class="btn alt btn-sh" type="button" data-share="' + esc(p.sku) + '" style="margin-top:10px;width:100%">' + ICO_SH + ' Compartir este producto</button>';
   if (!completa) {
     $('fi-b').innerHTML = '<div class="fi-g"><div>' + fotoFicha(p) + '</div><div><h3>' + esc(p.titulo) + '</h3>' + (p.usd_antes ? '<span class="save">Ahorras ' + ahorro(p) + ' %</span>' : '') +
       '<p class="desc" style="margin-left:0">' + esc(p.descripcion) + '</p>' + precios(p) + '<ul class="ben" style="margin-left:0">' + lis(p.beneficios.slice(0, 4)) + '</ul>' +
@@ -1381,12 +1435,12 @@ async function cargarStock() {
   try {
     const skus = productos.map((p) => p.sku), nuevo = {};
     for (let i = 0; i < skus.length; i += 12) { const j = await getJSON(CONFIG.API_STOCK + '?skus=' + skus.slice(i, i + 12).map(encodeURIComponent).join(',')); Object.assign(nuevo, j.items || {}); }
-    stock = nuevo; aplicarStock();
+    stock = nuevo; aplicarStock(); if (cartDlg && cartDlg.open) pintarCarrito();
   } catch (e) { /* sin datos: todo queda como estaba (nunca se inventa disponibilidad) */ }
 }
 function aplicarStock() {
-  document.querySelectorAll('[data-buy]').forEach((b) => {
-    const s = stk(b.dataset.buy); if (!b.dataset.txt) b.dataset.txt = b.textContent;
+  document.querySelectorAll('[data-buy],[data-add-cart]').forEach((b) => {
+    const sku = b.dataset.buy || b.dataset.addCart, s = stk(sku); if (!b.dataset.txt) b.dataset.txt = b.textContent;
     b.disabled = sinVenta(s); b.setAttribute('aria-disabled', sinVenta(s));
     b.textContent = s && s.estado === 'agotado' ? 'Agotado' : s && s.estado === 'no_configurado' ? 'No disponible' : b.dataset.txt;
   });
@@ -1680,14 +1734,15 @@ document.addEventListener('submit', (e) => {
 function cargarCatalogo() {
   grid.setAttribute('aria-busy', 'true');
   if (!grid.querySelector('.sk-card')) grid.innerHTML = '<div class="sk-card" aria-hidden="true"><i></i><i></i><i></i></div>'.repeat(3);
-  getJSON(CONFIG.API_PRODUCTOS).then((j) => { tasa = j.tasa_bs || null; if (j.whatsapp) CONFIG.WHATSAPP_TIENDA = j.whatsapp; tasaFuente = j.tasa_fuente || null; productos = (j.productos || []).slice().sort((a, b) => (b.nuevo ? 1 : 0) - (a.nuevo ? 1 : 0)); categorias = j.categorias || []; cmp = []; cmpManual = false; pintarTodo(); notaTasa(); cargarStock(); abrirEnlace(); setInterval(() => { if (!document.hidden) cargarStock(); }, 60000); })
+  getJSON(CONFIG.API_PRODUCTOS).then((j) => { tasa = j.tasa_bs || null; if (j.whatsapp) CONFIG.WHATSAPP_TIENDA = j.whatsapp; tasaFuente = j.tasa_fuente || null; productos = (j.productos || []).slice().sort((a, b) => (b.nuevo ? 1 : 0) - (a.nuevo ? 1 : 0)); categorias = j.categorias || []; cmp = []; cmpManual = false; pintarTodo(); notaTasa(); actualizarBadgeCarrito(); if (cartDlg && cartDlg.open) pintarCarrito(); cargarStock(); abrirEnlace(); setInterval(() => { if (!document.hidden) cargarStock(); }, 60000); })
     .catch(() => { grid.setAttribute('aria-busy', 'false'); grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:24px 0">No pudimos cargar los productos. <button type="button" class="btn alt" id="retry-cat" style="margin-left:8px;padding:8px 16px">Reintentar</button></p>'; const rb = $('retry-cat'); if (rb) rb.onclick = cargarCatalogo; });
 }
 cargarCatalogo();
 document.addEventListener('click', (e) => {
-  const b = e.target.closest('[data-buy],[data-ficha],[data-nuevo-resena],[data-cat],[data-cmpficha],[data-cmpcat],[data-fullficha],[data-backficha],[data-ver-tienda]'); if (!b) return;
+  const b = e.target.closest('[data-buy],[data-add-cart],[data-ficha],[data-nuevo-resena],[data-cat],[data-cmpficha],[data-cmpcat],[data-fullficha],[data-backficha],[data-ver-tienda]'); if (!b) return;
   if ('verTienda' in b.dataset) { cerrarFicha(false); return; }
   if (b.dataset.buy) { fiHist = false; if (/^\/p\//.test(location.pathname) || new URLSearchParams(location.search).has('p')) { try { history.replaceState({ nxStore: true }, '', '/'); } catch (e) {} } if ($('fi').open) $('fi').close(); abrir(b.dataset.buy); }
+  else if (b.dataset.addCart) { agregarAlCarrito(b.dataset.addCart, 1); }
   else if (b.dataset.nuevoResena) fichaP(b.dataset.nuevoResena, true, 'resena');
   else if (b.dataset.ficha) fichaP(b.dataset.ficha, true, false);
   else if (b.dataset.fullficha) fichaP(b.dataset.fullficha, true, true);
@@ -1720,8 +1775,29 @@ const radAnt = $('rad-ant');
 if (!metodos().length) { radAnt.disabled = true; $('ant-sub').textContent = 'Próximamente'; }
 pmet.innerHTML = metodos().map(([k, m]) => '<option value="' + k + '">' + esc(m.nombre) + '</option>').join('');
 
-const totalUsd = () => cur.p.usd * cur.qty; // precio final único: envío incluido, sin desglose
-function total() { const p = cur.p; $('q-n').textContent = cur.qty; $('s-t').textContent = p.titulo; $('s-usd').textContent = usd(totalUsd()); $('s-ves').textContent = bs(totalUsd()); pintarEnvio(); datosPago(); cotizar(); }
+const totalUsd = () => {
+  if (cur && cur.modoCarrito) return (cur.items || []).reduce((s, it) => s + it.p.usd * it.qty, 0);
+  return cur ? cur.p.usd * cur.qty : 0; // precio final único: envío incluido, sin desglose
+};
+function total() {
+  const listEl = $('co-cart-list'), qtyBox = $('qty-box');
+  if (cur && cur.modoCarrito) {
+    const u = (cur.items || []).reduce((s, it) => s + it.qty, 0);
+    if (qtyBox) qtyBox.hidden = true;
+    $('s-t').textContent = 'Tu carrito (' + u + (u === 1 ? ' unidad)' : ' unidades)');
+    if (listEl) {
+      listEl.innerHTML = (cur.items || []).map((it) => '<li><span>' + it.qty + ' × ' + esc(it.p.titulo) + (it.varianteNombre ? ' · ' + esc(it.varianteNombre) : '') + '</span><b>' + usd(it.p.usd * it.qty) + '</b></li>').join('');
+      listEl.hidden = false;
+    }
+  } else {
+    const p = cur.p;
+    if (qtyBox) qtyBox.hidden = false;
+    if (listEl) { listEl.innerHTML = ''; listEl.hidden = true; }
+    $('q-n').textContent = cur.qty;
+    $('s-t').textContent = p.titulo;
+  }
+  $('s-usd').textContent = usd(totalUsd()); $('s-ves').textContent = bs(totalUsd()); pintarEnvio(); datosPago(); cotizar();
+}
 function pintarEnvio() { const e = $('env'); e.textContent = cur.envMsg || ''; e.hidden = !cur.envMsg; } // solo avisa si no hay cobertura; nunca muestra costos de envío
 let cotT = null, cotN = 0;
 function cotizar() {
@@ -1729,8 +1805,11 @@ function cotizar() {
   clearTimeout(cotT);
   if (!selE.value || !selC.value || selC.disabled) { cur.envio = null; cur.envMsg = ''; pintarEnvio(); return; }
   const n = ++cotN, c = cur;
+  const qParam = c.modoCarrito
+    ? 'skus=' + encodeURIComponent((c.items || []).map((it) => it.sku + ':' + it.qty).join(','))
+    : 'sku=' + encodeURIComponent(c.p.sku) + '&cantidad=' + c.qty;
   cotT = setTimeout(() => {
-    getJSON(CONFIG.API_COTIZAR + '?sku=' + encodeURIComponent(c.p.sku) + '&estado=' + encodeURIComponent(selE.value) + '&ciudad=' + encodeURIComponent(selC.value) + '&cantidad=' + c.qty + '&metodo=' + modo())
+    getJSON(CONFIG.API_COTIZAR + '?' + qParam + '&estado=' + encodeURIComponent(selE.value) + '&ciudad=' + encodeURIComponent(selC.value) + '&metodo=' + modo())
       .then(() => { if (n !== cotN || cur !== c) return; c.envio = 0; c.envMsg = ''; pintarEnvio(); })
       .catch((err) => { if (n !== cotN || cur !== c) return; c.envio = null; c.envMsg = (err && err.message) || 'No pudimos verificar la entrega a tu ciudad. Inténtalo de nuevo.'; pintarEnvio(); });
   }, 250);
@@ -1758,10 +1837,162 @@ function refrescar() {
 form.querySelectorAll('input[name="metodo_pago"]').forEach((r) => r.addEventListener('change', refrescar));
 pmet.addEventListener('change', datosPago);
 
+/* ---------- Carrito de compras (localStorage + modal + checkout unificado) ---------- */
+const CART_KEY = 'nx-cart', cartDlg = $('cart-dlg'), cartBody = $('cart-b');
+function leerCarrito() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+    if (!Array.isArray(raw)) return [];
+    return raw.filter((x) => x && typeof x.sku === 'string' && Number(x.qty) >= 1).map((x) => ({
+      sku: x.sku,
+      qty: Math.max(1, Math.min(10, Math.floor(Number(x.qty) || 1))),
+      variante_id: x.variante_id ? Number(x.variante_id) : null
+    }));
+  } catch (e) { return []; }
+}
+function guardarCarrito(lista) {
+  try { localStorage.setItem(CART_KEY, JSON.stringify(lista)); } catch (e) {}
+  actualizarBadgeCarrito(lista);
+}
+function actualizarBadgeCarrito(lista) {
+  const items = lista || leerCarrito();
+  const n = items.reduce((s, it) => s + (Number(it.qty) || 0), 0);
+  [$('cart-cnt'), $('mnav-cart-cnt')].forEach((el) => {
+    if (!el) return;
+    el.textContent = String(n);
+    el.dataset.n = String(n);
+  });
+}
+function maxItemCarrito(sku, varianteId) {
+  const s = stk(sku); if (!s) return 10;
+  let n = null;
+  if (s.tipo === 'variable') {
+    const v = (s.variantes || []).find((x) => x.id === Number(varianteId));
+    n = v ? v.disponible : null;
+  } else n = s.disponible;
+  return Math.max(1, Math.min(10, typeof n === 'number' ? n : 10));
+}
+function agregarAlCarrito(sku, cantidad = 1, varianteId = null) {
+  const p = prod(sku); if (!p) return;
+  if (sinVenta(stk(sku))) { avisar('Este producto no está disponible por ahora.'); return; }
+  const lista = leerCarrito();
+  const s = stk(sku);
+  let varId = varianteId ? Number(varianteId) : null;
+  if (!varId && s && s.tipo === 'variable') {
+    const disp = (s.variantes || []).find((v) => v.estado !== 'agotado');
+    if (disp) varId = Number(disp.id);
+  }
+  const idx = lista.findIndex((it) => it.sku === sku && (it.variante_id || null) === (varId || null));
+  const totalAct = lista.reduce((sum, it) => sum + it.qty, 0);
+  if (totalAct + cantidad > 25) { avisar('Máximo 25 unidades en total por pedido.'); return; }
+  if (idx >= 0) {
+    const tope = maxItemCarrito(sku, varId);
+    if (lista[idx].qty >= tope) { avisar('Ya tienes el máximo disponible para este producto.'); return; }
+    lista[idx].qty = Math.min(tope, lista[idx].qty + cantidad);
+  } else {
+    if (lista.length >= 15) { avisar('Máximo 15 líneas distintas en el carrito.'); return; }
+    lista.push({ sku, qty: Math.min(maxItemCarrito(sku, varId), Math.max(1, cantidad)), variante_id: varId });
+  }
+  guardarCarrito(lista);
+  avisar('✓ Agregado al carrito · ' + p.titulo);
+  if (cartDlg && cartDlg.open) pintarCarrito();
+}
+function pintarCarrito() {
+  if (!cartBody) return;
+  const lista = leerCarrito().filter((it) => !!prod(it.sku));
+  if (!lista.length) {
+    cartBody.innerHTML = '<p style="text-align:center;padding:20px 0;color:var(--muted)">Tu carrito está vacío. Agrega productos para comprarlos juntos en un solo envío.</p><button class="btn" type="button" id="cart-browse" style="width:100%">Explorar productos</button>';
+    const br = $('cart-browse'); if (br) br.onclick = () => { if (cartDlg) cartDlg.close(); const pr = $('productos'); if (pr) pr.scrollIntoView({ behavior: 'smooth' }); };
+    return;
+  }
+  let totalUsdC = 0;
+  const html = lista.map((it, i) => {
+    const p = prod(it.sku), s = stk(it.sku), esVar = s && s.tipo === 'variable';
+    let selVarHtml = '', img = (modelos(p)[0] && modelos(p)[0].imagen) || p.imagen;
+    if (esVar) {
+      const vars = s.variantes || [];
+      const curV = vars.find((v) => v.id === Number(it.variante_id));
+      const vi = curV ? varInfo(p, curV) : null;
+      if (vi && vi.imagen) img = vi.imagen;
+      selVarHtml = '<select data-cart-var="' + i + '" aria-label="Opción para ' + esc(p.titulo) + '">' +
+        '<option value="">Elige tu opción…</option>' +
+        vars.map((v) => '<option value="' + v.id + '"' + (Number(it.variante_id) === v.id ? ' selected' : '') + (v.estado === 'agotado' ? ' disabled' : '') + '>' + esc(varInfo(p, v).nombre) + (v.estado === 'agotado' ? ' (agotado)' : '') + '</option>').join('') +
+        '</select>';
+    }
+    const sub = p.usd * it.qty; totalUsdC += sub;
+    const imHtml = img && /^(assets\/|https:\/\/)/.test(img) ? '<img src="' + esc(img) + '" alt="' + esc(p.titulo) + '">' : '<div style="width:68px;height:68px;display:grid;place-items:center">' + (ICONS[p.icono] || '') + '</div>';
+    return '<div class="cart-item">' + imHtml + '<div class="cart-item-b"><b>' + esc(p.titulo) + '</b>' + selVarHtml +
+      '<div class="cart-item-ft"><div class="cart-qty" role="group" aria-label="Cantidad de ' + esc(p.titulo) + '"><button type="button" data-cart-dec="' + i + '" aria-label="Disminuir">−</button><span>' + it.qty + '</span><button type="button" data-cart-inc="' + i + '" aria-label="Aumentar">+</button></div>' +
+      '<div><b>' + usd(sub) + '</b><small style="display:block;color:var(--muted);font-size:12px">' + bs(sub) + '</small></div>' +
+      '<button type="button" class="cart-rm" data-cart-rm="' + i + '">Quitar</button></div></div></div>';
+  }).join('');
+  cartBody.innerHTML = '<div class="cart-list">' + html + '</div>' +
+    '<div class="cart-tot"><div><span>Total del carrito</span><small>Pago Contra Entrega o anticipado</small></div><div style="text-align:right"><strong>' + usd(totalUsdC) + '</strong><small>' + bs(totalUsdC) + '</small></div></div>' +
+    '<p class="msg" id="cart-msg" role="status" aria-live="polite"></p>' +
+    '<div class="cart-ft"><button type="button" class="btn alt" id="cart-clear">Vaciar</button><button type="button" class="btn" id="cart-go">Finalizar compra</button></div>';
+  const cl = $('cart-clear'), goC = $('cart-go');
+  if (cl) cl.onclick = () => { guardarCarrito([]); pintarCarrito(); };
+  if (goC) goC.onclick = abrirCheckoutCarrito;
+}
+function abrirCarrito() {
+  if (!cartDlg) return;
+  pintarCarrito();
+  if (!cartDlg.open) cartDlg.showModal();
+}
+function abrirCheckoutCarrito() {
+  if (esAppInvitado()) { if (cartDlg && cartDlg.open) cartDlg.close(); pedirAuthApp('reg', 'Regístrate o inicia sesión para finalizar tu compra.'); return; }
+  const lista = leerCarrito().filter((it) => !!prod(it.sku));
+  const cm = $('cart-msg');
+  if (!lista.length) return;
+  for (let i = 0; i < lista.length; i++) {
+    const it = lista[i], p = prod(it.sku), s = stk(it.sku);
+    if (sinVenta(s)) { if (cm) { cm.className = 'msg err'; cm.textContent = p.titulo + ' ya no está disponible.'; } return; }
+    if (s && s.tipo === 'variable' && !it.variante_id) {
+      if (cm) { cm.className = 'msg err'; cm.textContent = 'Elige una opción para ' + p.titulo + '.'; }
+      return;
+    }
+  }
+  const items = lista.map((it) => {
+    const p = prod(it.sku), s = stk(it.sku);
+    let varNom = '';
+    if (s && s.tipo === 'variable' && it.variante_id) {
+      const v = (s.variantes || []).find((x) => x.id === Number(it.variante_id));
+      if (v) varNom = varInfo(p, v).nombre;
+    }
+    return { p, sku: it.sku, qty: it.qty, variante_id: it.variante_id || null, varianteNombre: varNom };
+  });
+  if (cartDlg && cartDlg.open) cartDlg.close();
+  const viejo = $('vsel'); if (viejo) viejo.remove();
+  cur = { modoCarrito: true, items, oid: uuid(), key: uuid(), sig: '', envio: null, envMsg: '' };
+  $('ok').hidden = true; $('co-form-wrap').hidden = false; msg.textContent = ''; msg.className = 'msg'; go.disabled = false;
+  form.elements.metodo_pago.value = 'contra_entrega'; refrescar(); total(); prefill(); pintarCoG(); dlg.showModal();
+}
+if ($('btn-cart')) $('btn-cart').onclick = abrirCarrito;
+if ($('mnav-cart')) $('mnav-cart').onclick = (e) => { e.preventDefault(); abrirCarrito(); };
+if ($('cart-x')) $('cart-x').onclick = () => cartDlg && cartDlg.close();
+if (cartDlg) {
+  cartDlg.addEventListener('click', (e) => {
+    if (e.target === cartDlg) { cartDlg.close(); return; }
+    const dec = e.target.closest('[data-cart-dec]'), inc = e.target.closest('[data-cart-inc]'), rm = e.target.closest('[data-cart-rm]');
+    if (!dec && !inc && !rm) return;
+    const lista = leerCarrito();
+    if (dec) { const i = Number(dec.dataset.cartDec); if (lista[i]) { if (lista[i].qty > 1) lista[i].qty--; else lista.splice(i, 1); } }
+    else if (inc) { const i = Number(inc.dataset.cartInc); if (lista[i]) { const totalAct = lista.reduce((s, it) => s + it.qty, 0); if (totalAct < 25) lista[i].qty = Math.min(maxItemCarrito(lista[i].sku, lista[i].variante_id), lista[i].qty + 1); } }
+    else if (rm) { const i = Number(rm.dataset.cartRm); lista.splice(i, 1); }
+    guardarCarrito(lista); pintarCarrito();
+  });
+  cartDlg.addEventListener('change', (e) => {
+    const sel = e.target.closest('[data-cart-var]'); if (!sel) return;
+    const i = Number(sel.dataset.cartVar), lista = leerCarrito();
+    if (lista[i]) { lista[i].variante_id = sel.value ? Number(sel.value) : null; guardarCarrito(lista); pintarCarrito(); }
+  });
+}
+actualizarBadgeCarrito();
+
 function abrir(sku) {
   if (esAppInvitado()) { pedirAuthApp('reg', 'Regístrate o inicia sesión para poder comprar.'); return; }
   if (sinVenta(stk(sku))) return;
-  cur = { p: productos.find((x) => x.sku === sku), qty: 1, oid: uuid(), key: uuid(), sig: '', envio: null, envMsg: '' };
+  cur = { modoCarrito: false, p: productos.find((x) => x.sku === sku), qty: 1, oid: uuid(), key: uuid(), sig: '', envio: null, envMsg: '' };
   $('ok').hidden = true; $('co-form-wrap').hidden = false; msg.textContent = ''; msg.className = 'msg'; go.disabled = false;
   form.elements.metodo_pago.value = 'contra_entrega'; refrescar(); total(); prepararVariantes(); prefill(); pintarCoG(); dlg.showModal();
 }
@@ -1842,14 +2073,23 @@ form.addEventListener('submit', (e) => {
   e.preventDefault(); msg.className = 'msg';
   if (esAppInvitado()) { pedirAuthApp('reg', 'Inicia sesión o regístrate para confirmar tu compra.'); return; }
   if (!validarForm(form)) return;
-  const f = new FormData(form), ant = modo() === 'anticipado';
-  const body = { sku: cur.p.sku, cantidad: cur.qty, metodo_pago: modo(), orden_id: cur.oid, web: f.get('web'),
+  const f = new FormData(form), ant = modo() === 'anticipado', esCar = !!(cur && cur.modoCarrito);
+  const body = { metodo_pago: modo(), orden_id: cur.oid, web: f.get('web'),
     cliente: { nombre: f.get('nombre').trim(), apellido: f.get('apellido').trim(), telefono: f.get('telefono').trim() },
     direccion: { state_id: Number(f.get('estado')), city_id: Number(f.get('ciudad')), direccion: f.get('direccion').trim(), referencia: (f.get('referencia') || '').trim() },
     entrega: { estado: (selE.selectedOptions[0] || {}).textContent || '', ciudad: (selC.selectedOptions[0] || {}).textContent || '' },
     nota_cliente: (f.get('nota') || '').trim() };
+  if (esCar) {
+    body.items = (cur.items || []).map((it) => {
+      const o = { sku: it.sku, cantidad: it.qty };
+      if (it.variante_id) o.variante_id = Number(it.variante_id);
+      return o;
+    });
+  } else {
+    body.sku = cur.p.sku; body.cantidad = cur.qty;
+    if (cur.variable) body.variante_id = Number(f.get('variante')); // el servidor valida que pertenezca al producto
+  }
   if (ant) { body.pago_metodo = f.get('pago_metodo'); body.pago_referencia = f.get('pago_referencia').trim(); }
-  if (cur.variable) body.variante_id = Number(f.get('variante')); // el servidor valida que pertenezca al producto
   if (!demo && sesion.requiere && sesion.cid && !sesion.usuario) { msg.className = 'msg err'; msg.textContent = 'Conecta tu cuenta de Google (arriba) para confirmar tu pedido. Tus datos se conservan.'; pedirConexion(); return; }
   if (!demo && cur.envio == null) { msg.className = 'msg err'; msg.textContent = cur.envMsg || 'Espera a que verifiquemos la entrega a tu ciudad.'; return; }
   if (!demo) body.total_esperado_usd = Math.round(totalUsd() * 100) / 100;
@@ -1861,9 +2101,15 @@ form.addEventListener('submit', (e) => {
     .then((x) => {
       if (!x.ok) throw x.j;
       if (x.j.referencia) { sesion.mis_pedidos = true; }
+      const prodWA = esCar
+        ? (cur.items || []).map((it) => it.qty + '× ' + it.p.titulo + (it.varianteNombre ? ' (' + it.varianteNombre + ')' : '')).join(', ')
+        : cur.p.titulo;
+      const varWA = esCar ? '' : (cur.variable ? (($('variante').selectedOptions[0] || {}).textContent || '').replace(/ \(agotado\)$/, '') : '');
+      const cantWA = esCar ? (cur.items || []).reduce((s, it) => s + it.qty, 0) : cur.qty;
+      if (esCar) guardarCarrito([]);
       $('co-form-wrap').hidden = true; $('ok').hidden = false; $('ok-n').textContent = x.j.referencia || '';
       $('ok-t').textContent = (sesion.usuario ? 'Siempre lo verás en tu «Historial de compras». ' : '') + (x.j.estado === 'en_cola' ? (x.j.message || 'Tu pedido quedó en cola por mantenimiento y se procesará automáticamente.') : ant ? 'Recibimos tu pedido y tu referencia de pago. Verificaremos el pago antes de despachar.' : 'No pagas nada ahora: pagas al recibirlo.');
-      ponerWA({ ref: x.j.referencia || '', producto: cur.p.titulo, variante: cur.variable ? (($('variante').selectedOptions[0] || {}).textContent || '').replace(/ \(agotado\)$/, '') : '', cantidad: cur.qty, total: totalUsd(), modo: modo(),
+      ponerWA({ ref: x.j.referencia || '', producto: prodWA, variante: varWA, cantidad: cantWA, total: totalUsd(), modo: modo(),
         nombre: body.cliente.nombre + ' ' + body.cliente.apellido, telefono: body.cliente.telefono, estado: body.entrega.estado, ciudad: body.entrega.ciudad, direccion: body.direccion.direccion, pagoRef: ant ? body.pago_referencia : '' });
       form.reset(); prefill(); fill(selC, [], 'Elige un estado'); selC.disabled = true; refrescar();
     })
@@ -1938,7 +2184,7 @@ function pintarCoG() { // en el pedido: si la tienda exige cuenta y aún no hay 
 function pedirConexion() { const g = $('co-g'); pintarCoG(); g.classList.remove('resalta'); void g.offsetWidth; g.classList.add('resalta'); g.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
 $('co-copy').onclick = () => { const b = $('co-copy'); (navigator.clipboard ? navigator.clipboard.writeText(location.href) : Promise.reject()).then(() => { b.textContent = '¡Enlace copiado! Pégalo en Chrome o Safari'; }).catch(() => { b.textContent = location.href; }); };
 function entrarGoogle(resp) {
-  const ms = [$('lg-msg'), $('co-gm')]; ms.forEach((m) => { m.className = 'msg'; m.textContent = 'Ingresando…'; });
+  const ms = [$('lg-msg'), $('co-gm'), $('app-gate-msg')].filter(Boolean); ms.forEach((m) => { m.className = 'msg'; m.textContent = 'Ingresando…'; });
   fetch(CONFIG.API_AUTH + '?accion=google', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ credential: resp.credential }) })
     .then((r) => r.json().catch(() => ({})).then((j) => ({ ok: r.ok, j })))
     .then((x) => { if (!x.ok) throw x.j; return getJSON(CONFIG.API_AUTH + '?accion=yo'); })
@@ -2296,16 +2542,33 @@ function ponerAppMsg(txt, esErr) {
   const m = $('app-gate-msg'); if (!m) return;
   m.className = 'msg' + (esErr ? ' err' : ''); m.textContent = txt || '';
 }
+function montarGoogleApp(tab) {
+  const esReg = tab === 'reg';
+  const bar = $(esReg ? 'app-g-bar-reg' : 'app-g-bar-in');
+  const cont = $(esReg ? 'app-g-reg' : 'app-g-in');
+  if (enApp) { if (bar) bar.hidden = true; if (cont) cont.hidden = true; return; }
+  if (!sesion.cid) { if (bar) bar.hidden = false; if (cont) cont.hidden = true; return; }
+  if (!cont) return;
+  cont.hidden = false;
+  if (cont.dataset.gOk) { if (bar) bar.hidden = true; return; }
+  cargarGSI().then(() => {
+    if (!gsiOk) { google.accounts.id.initialize({ client_id: sesion.cid, callback: entrarGoogle, ux_mode: 'popup', auto_select: false }); gsiOk = true; }
+    cont.textContent = '';
+    google.accounts.id.renderButton(cont, { theme: 'filled_blue', size: 'large', text: 'continue_with', locale: 'es', shape: 'pill', width: anchoG(cont.parentNode), logo_alignment: 'left' });
+    cont.dataset.gOk = '1';
+    if (bar) bar.hidden = true;
+  }).catch(() => {
+    cont.hidden = true;
+    if (bar) bar.hidden = false;
+  });
+}
 function seleccionarTabApp(tab) {
   const esReg = tab === 'reg';
   if ($('app-tab-in')) $('app-tab-in').setAttribute('aria-selected', esReg ? 'false' : 'true');
   if ($('app-tab-reg')) $('app-tab-reg').setAttribute('aria-selected', esReg ? 'true' : 'false');
   if ($('app-panel-in')) $('app-panel-in').hidden = esReg;
   if ($('app-panel-reg')) $('app-panel-reg').hidden = !esReg;
-  if (sesion.cid && !enApp) {
-    const cont = esReg ? $('app-g-reg') : $('app-g-in');
-    if (cont && !cont.dataset.gOk) { montarGoogle(cont, $('app-gate-msg')); cont.dataset.gOk = '1'; }
-  }
+  montarGoogleApp(esReg ? 'reg' : 'in');
 }
 function mostrarPasoWaApp(datos) {
   const box = $('app-wa-box'); if (!box) return;
@@ -2356,17 +2619,29 @@ function actualizarAppUI() {
     }
   }
   if ($('app-iab-in')) $('app-iab-in').hidden = !enApp;
-  if ($('app-g-in')) $('app-g-in').hidden = enApp || !sesion.cid;
-  if ($('app-g-reg')) $('app-g-reg').hidden = enApp || !sesion.cid;
-  if (st === 'bloqueado' && sesion.cid && !enApp) {
+  if ($('app-g-wrap-in')) $('app-g-wrap-in').hidden = enApp;
+  if ($('app-g-wrap-reg')) $('app-g-wrap-reg').hidden = enApp;
+  if (st === 'bloqueado' && !enApp) {
     const esReg = $('app-tab-reg') && $('app-tab-reg').getAttribute('aria-selected') === 'true';
-    const cont = esReg ? $('app-g-reg') : $('app-g-in');
-    if (cont && !cont.dataset.gOk) { montarGoogle(cont, $('app-gate-msg')); cont.dataset.gOk = '1'; }
+    montarGoogleApp(esReg ? 'reg' : 'in');
   }
 }
 if (esAppVista()) {
   if ($('app-tab-in')) $('app-tab-in').onclick = () => { ponerAppMsg(''); seleccionarTabApp('in'); };
   if ($('app-tab-reg')) $('app-tab-reg').onclick = () => { ponerAppMsg(''); seleccionarTabApp('reg'); };
+  [$('app-g-bar-in'), $('app-g-bar-reg')].forEach((bar, idx) => {
+    if (!bar) return;
+    bar.onclick = async () => {
+      if (local) { ponerAppMsg('El acceso con Google funciona cuando la tienda está desplegada en Vercel.', false); return; }
+      ponerAppMsg('Conectando con Google…', false);
+      if (!sesion.cid) {
+        try { const j = await getJSON(CONFIG.API_AUTH + '?accion=yo'); aplicarYo(j); } catch (e) {}
+      }
+      if (!sesion.cid) { ponerAppMsg('Google Sign-In aún no tiene clave configurada en este entorno. Usa tu celular venezolano o entra como invitado.', true); return; }
+      montarGoogleApp(idx === 1 ? 'reg' : 'in');
+      try { await cargarGSI(); google.accounts.id.prompt(); } catch (e) { ponerAppMsg('No pudimos abrir el acceso con Google. Revisa tu conexión o ábrelo en Chrome o Safari.', true); }
+    };
+  });
   if ($('app-copy-in')) $('app-copy-in').onclick = () => { const b = $('app-copy-in'); (navigator.clipboard ? navigator.clipboard.writeText(location.href) : Promise.reject()).then(() => { b.textContent = '¡Enlace copiado!'; }).catch(() => { b.textContent = location.href; }); };
   if ($('app-ses-go')) $('app-ses-go').onclick = () => { ponerAppMsg(''); ponerAppEstado('autenticado'); };
   if ($('app-ses-out')) $('app-ses-out').onclick = cerrarSesion;

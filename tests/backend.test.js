@@ -580,6 +580,60 @@ const detVar = { s: 200, j: { data: { id: 202, tipo_producto: 'variable', varian
     si(/sessionStorage\.getItem\(APP_EST_KEY\)/.test(idx) && /if \(esAppVista\(\) && leerAppEstado\(\) === 'bloqueado'\) return/.test(idx), 'estado de app debe usar sessionStorage para reiniciar al salir por completo y no mostrar bienvenida sobre el gate');
     si(/412\|414\|416\|424\|426/.test(idx), 'validación venezolana 0412/0414/0416/0424/0426 debe estar presente en Vista app móvil');
   });
+
+  out('\n== Galería horizontal, barra Google visible y Carrito de compras ==');
+  await t('index.html: galería secundaria horizontal (.vthumbs), barra visible de Google en app y carrito completo con Compra directa', async () => {
+    const idx = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+    si(/\.vthumbs\{[^}]*display:flex;[^}]*flex-wrap:nowrap;[^}]*overflow-x:auto/.test(idx) && /\.fi-g>div\{min-width:0\}/.test(idx), '.vthumbs debe mostrarse en una sola fila horizontal deslizable');
+    si(/id="app-g-bar-in"/.test(idx) && /Iniciar sesión con Google/.test(idx) && /id="app-g-bar-reg"/.test(idx) && /montarGoogleApp/.test(idx), 'Vista app móvil debe mostrar barra visible de Iniciar sesión con Google');
+    si(/id="btn-cart"/.test(idx) && /id="cart-cnt"/.test(idx) && /id="mnav-cart"/.test(idx) && /id="cart-dlg"/.test(idx) && /id="co-cart-list"/.test(idx), 'faltan controles del carrito en cabecera, barra móvil y checkout');
+    si(/data-add-cart="/.test(idx) && /Agregar al carrito/.test(idx) && /data-buy="/.test(idx) && /Comprar ahora/.test(idx), 'fichas y tarjetas deben mostrar Agregar al carrito y Comprar ahora');
+    si(/const CART_KEY = 'nx-cart'/.test(idx) && /abrirCheckoutCarrito/.test(idx), 'lógica de carrito en localStorage y checkout unificado debe estar presente');
+  });
+  await t('/api/cotizar y /api/crear-orden: soportan múltiples SKUs del carrito y preservan todas las validaciones', async () => {
+    reset(); conAlmacen(); process.env.SESSION_SECRET = 'z'.repeat(40);
+    const hOrd = require(path.join(root, 'api/crear-orden.js'));
+    const hCot = require(path.join(root, 'api/cotizar.js'));
+    ruta(/cotizar-envio/, { s: 200, j: { data: [{ tipo_entrega: 'domicilio', shipping_type_id: 1, disponible: true, soporta_recaudo: true, precio_usd: 5 }] } });
+    const cMulti = await call(hCot, { query: { skus: 'calentador-tetero-portatil:2,auricular-casco-bt57:1', estado: '24', ciudad: '149', metodo: 'contra_entrega' } });
+    eq([cMulti.s, cMulti.j.ok], [200, true]);
+
+    ruta(/inventario/, inv([fila(21316, 10), fila(21536, 10), fila(10023, 5, { id: 1950 }), fila(10023, 5, { id: 1951 })]));
+    ruta(/\/productos\/21316$/, { s: 200, j: { data: { tipo_producto: 'simple', stock_total: 10 } } });
+    ruta(/\/productos\/21536$/, { s: 200, j: { data: { tipo_producto: 'simple', stock_total: 10 } } });
+    ruta(/\/productos\/10023$/, { s: 200, j: { data: { tipo_producto: 'variable', variantes: [{ id: 1950, nombre: 'M1', cantidad: 5 }, { id: 1951, nombre: 'M2', cantidad: 5 }] } } });
+    let cuerpoDp = null;
+    ruta(/\/ordenes$/, (opts) => {
+      cuerpoDp = JSON.parse(opts.body);
+      return { s: 200, j: { data: { id: 950, productos: [{ producto_id: 21316, variante_id: null }, { producto_id: 21536, variante_id: null }] } } };
+    });
+
+    // Sin variante en producto variable dentro del carrito -> 400 VARIANTE_REQUERIDA
+    const sinVar = await call(hOrd, { method: 'POST', headers: { 'idempotency-key': crypto.randomUUID(), 'x-vercel-forwarded-for': '8.8.9.2' }, body: {
+      items: [{ sku: 'calentador-tetero-portatil', cantidad: 1 }, { sku: 'lampara-atrapazancudos', cantidad: 1 }],
+      metodo_pago: 'contra_entrega', orden_id: crypto.randomUUID(),
+      cliente: { nombre: 'Luis', apellido: 'Gómez', telefono: '04121234567' },
+      direccion: { state_id: 24, city_id: 149, direccion: 'Av. Bolívar 10' }
+    } });
+    eq([sinVar.s, sinVar.j.code], [400, 'VARIANTE_REQUERIDA']);
+
+    // Carrito válido con 2 productos (fusión de duplicados + total_esperado_usd)
+    const ck = 'nx_sesion=' + ses.firmar({ sub: 'g-cart', email: 'cart@g.com', nombre: 'Luis Gómez' });
+    const okOrd = await call(hOrd, { method: 'POST', headers: { cookie: ck, 'idempotency-key': crypto.randomUUID(), 'x-vercel-forwarded-for': '8.8.9.3' }, body: {
+      items: [{ sku: 'calentador-tetero-portatil', cantidad: 1 }, { sku: 'calentador-tetero-portatil', cantidad: 1 }, { sku: 'auricular-casco-bt57', cantidad: 1 }],
+      metodo_pago: 'contra_entrega', orden_id: crypto.randomUUID(),
+      total_esperado_usd: 71.98,
+      cliente: { nombre: 'Luis', apellido: 'Gómez', telefono: '04121234567' },
+      direccion: { state_id: 24, city_id: 149, direccion: 'Av. Bolívar 10' }
+    } });
+    eq([okOrd.s, okOrd.j.ok, okOrd.j.total_usd], [200, true, 71.98]);
+    eq(cuerpoDp.productos.length, 2);
+    eq([cuerpoDp.productos[0].producto_id, cuerpoDp.productos[0].cantidad, cuerpoDp.productos[1].producto_id, cuerpoDp.productos[1].cantidad], [21316, 2, 21536, 1]);
+    const mpCart = await call(hMp, { headers: { cookie: ck } });
+    eq([mpCart.s, mpCart.j.pedidos.length, mpCart.j.pedidos[0].cantidad, mpCart.j.pedidos[0].total_usd], [200, 1, 3, 71.98]);
+    si(mpCart.j.pedidos[0].titulo.includes('+ 1 producto más'), 'resumen de pedido múltiple debe reflejar productos combinados');
+    delete process.env.SESSION_SECRET;
+  });
   delete process.env.SESSION_SECRET;
 
   console.error = origErr; console.warn = origWarn; console.log = origLog;
