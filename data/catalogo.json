@@ -48,10 +48,70 @@
   ],
   "productos": [
     {
-      "sku": "auricular-casco-bt57",
+      "sku": "calentador-tetero-portatil",
       "estado": "publicado",
       "semana": false,
       "nuevo": true,
+      "categoria": "bebes",
+      "icono": "baby",
+      "etiqueta": "",
+      "imagen": "assets/calentador-biberon-portatil.jpg",
+      "imagenes": [
+        "assets/calentador-biberon-portatil.jpg",
+        "assets/calentador-biberon-portatil-uso.jpg",
+        "assets/calentador-biberon-portatil-medidas.png"
+      ],
+      "titulo": "Calentador de Tetero Portátil y Recargable 4000 mAh",
+      "descripcion": "Calentador portátil para teteros con pantalla digital LED, batería recargable de 4000 mAh y 6 niveles de temperatura (37 °C a 55 °C). Compacto y práctico para casa, paseos o viajes.",
+      "por_que": "Cuando tu bebé tiene hambre fuera de casa o en la madrugada, buscar agua caliente o una cocina toma tiempo. Este calentador envuelve el tetero y muestra la temperatura exacta en pantalla para resolver rápido.",
+      "beneficios": [
+        "6 ajustes de temperatura (37 °C, 40 °C, 42 °C, 45 °C, 50 °C y 55 °C) visibles en pantalla digital",
+        "Batería recargable integrada de 4000 mAh para usar sin depender de un enchufe",
+        "Funda envolvente adaptable a distintos tipos de teteros",
+        "Diseño compacto y liviano para llevar en el bolso maternal"
+      ],
+      "specs": {
+        "Batería": "4000 mAh recargable",
+        "Niveles de temperatura": "37 °C, 40 °C, 42 °C, 45 °C, 50 °C y 55 °C",
+        "Pantalla": "Digital LED indicadora de temperatura",
+        "Carga": "Puerto USB lateral",
+        "Medidas de la caja": "15 cm de alto × 9,3 cm de ancho × 8 cm de largo",
+        "Compatibilidad": "Funda envolvente adaptable a diferentes teteros"
+      },
+      "precio_venta_usd": 20.99,
+      "precio_oferta_usd": null,
+      "costo_usd": 11.99,
+      "producto_id": 21316,
+      "bodega_origen_id": 1,
+      "descripcion_larga": [
+        "Salir con tu bebé ya implica llevar suficientes cosas, y calentar su tetero no debería convertirse en otra preocupación cuando no tienes una cocina o una toma de corriente cerca.",
+        "Su funda envuelve el recipiente para calentar de forma envolvente con 6 niveles seleccionables entre 37 °C y 55 °C, pantalla digital fácil de leer de noche y batería recargable de 4000 mAh para llevar en el bolso maternal en paseos, visitas o viajes."
+      ],
+      "antes_despues": {
+        "antes": "Buscar dónde calentar agua, improvisar baños de María o esperar en la madrugada mientras tu bebé llora por su tetero.",
+        "despues": "Sacar el calentador del bolso, envolver el tetero, elegir entre 37 °C y 55 °C en la pantalla digital y tenerlo listo estés donde estés."
+      },
+      "como_funciona": [
+        {
+          "t": "1. Coloca y ajusta el tetero",
+          "d": "Envuelve el tetero con la funda ajustable y asegúrate de que quede firme."
+        },
+        {
+          "t": "2. Enciende y elige la temperatura",
+          "d": "Pulsa el botón frontal y selecciona el nivel ideal entre 37 °C, 40 °C, 42 °C, 45 °C, 50 °C o 55 °C en la pantalla digital."
+        },
+        {
+          "t": "3. Recarga cuando lo necesites",
+          "d": "Su batería de 4000 mAh se recarga por el puerto USB lateral para llevarlo listo en cada salida."
+        }
+      ],
+      "aviso": "Verifica siempre la temperatura de la leche en tu muñeca antes de alimentar al bebé. Compra segura con tu código de compra, pago contra entrega previa aprobación y soporte por WhatsApp (+58 424-5474761)."
+    },
+    {
+      "sku": "auricular-casco-bt57",
+      "estado": "publicado",
+      "semana": false,
+      "nuevo": false,
       "categoria": "audio",
       "icono": "buds",
       "etiqueta": "",

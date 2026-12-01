@@ -469,7 +469,7 @@ const detVar = { s: 200, j: { data: { id: 202, tipo_producto: 'variable', varian
   out('\n== /api/producto-pagina: vista previa Open Graph por producto y entrada directa ==');
   const hPag = require(path.join(root, 'api/producto-pagina.js'));
   await t('producto publicado: og:image usa la foto del producto, og:title su título, <base href="/"> y sin datos internos', async () => {
-    for (const [sku, img] of [['auricular-casco-bt57', 'assets/auricular-casco-bt57.jpg'], ['uro-probiotic-vaginal', 'assets/uro-probiotic-vaginal.jpg'], ['mini-ups-10400', 'assets/mini-ups-10400.jpg'], ['lampara-atrapazancudos', 'assets/lampara-atrapazancudos.jpg']]) {
+    for (const [sku, img] of [['calentador-tetero-portatil', 'assets/calentador-biberon-portatil.jpg'], ['auricular-casco-bt57', 'assets/auricular-casco-bt57.jpg'], ['uro-probiotic-vaginal', 'assets/uro-probiotic-vaginal.jpg'], ['mini-ups-10400', 'assets/mini-ups-10400.jpg'], ['lampara-atrapazancudos', 'assets/lampara-atrapazancudos.jpg']]) {
       const r = await call(hPag, { query: { p: sku }, headers: { host: 'nexoviastore.vercel.app' } });
       eq(r.s, 200); si(/text\/html/.test(r.h['content-type'] || ''), 'content-type');
       si(r.b.includes('<base href="/">'), 'falta base href');
@@ -491,20 +491,22 @@ const detVar = { s: 200, j: { data: { id: 202, tipo_producto: 'variable', varian
   await t('orden del catálogo: el producto más reciente ("nuevo": true) va primero y los anteriores detrás', async () => {
     const raw = JSON.parse(fs.readFileSync(path.join(root, 'data/catalogo.json'), 'utf8'));
     const pubRaw = raw.productos.filter((x) => x.estado === 'publicado').map((x) => x.sku);
-    eq(pubRaw, ['auricular-casco-bt57', 'uro-probiotic-vaginal', 'mini-ups-10400', 'lampara-atrapazancudos']);
+    eq(pubRaw, ['calentador-tetero-portatil', 'auricular-casco-bt57', 'uro-probiotic-vaginal', 'mini-ups-10400', 'lampara-atrapazancudos']);
     const pub = require(path.join(root, 'lib/catalogo.js')).publico(null).map((x) => x.sku);
-    eq(pub[0], 'auricular-casco-bt57');
+    eq(pub[0], 'calentador-tetero-portatil');
     const sc = fs.readFileSync(path.join(root, 'scripts/catalogo.js'), 'utf8');
     si(sc.includes('d.productos.unshift(') && sc.includes('debe ir al inicio de los productos publicados'), 'scripts/catalogo.js debe insertar al principio y validar orden');
   });
-  await t('productos publicados: exponen antes_despues verificable y URO incluye cepas/XOS reales de OPositiv', async () => {
+  await t('productos publicados: exponen antes_despues verificable y datos oficiales sin campos internos', async () => {
     const pub = require(path.join(root, 'lib/catalogo.js')).publico(null);
-    for (const sku of ['auricular-casco-bt57', 'lampara-atrapazancudos', 'mini-ups-10400', 'uro-probiotic-vaginal']) {
+    for (const sku of ['calentador-tetero-portatil', 'auricular-casco-bt57', 'lampara-atrapazancudos', 'mini-ups-10400', 'uro-probiotic-vaginal']) {
       const p = pub.find((x) => x.sku === sku);
       si(p && p.antes_despues && p.antes_despues.antes && p.antes_despues.despues, 'falta antes_despues en ' + sku);
     }
+    const cal = pub.find((x) => x.sku === 'calentador-tetero-portatil');
+    si(cal && cal.usd === 20.99 && cal.categoria === 'bebes' && cal.nuevo === true && Array.isArray(cal.como_funciona) && cal.como_funciona.length >= 3, 'calentador-tetero-portatil debe ser nuevo, categoría bebes y costar $20.99');
     const bt = pub.find((x) => x.sku === 'auricular-casco-bt57');
-    si(bt && bt.usd === 30 && !bt.caracteristicas && !/Baruch|584221758634|SKU-21536/.test(JSON.stringify(bt)), 'BT57 debe costar $30 sin caracteristicas duplicadas ni datos internos');
+    si(bt && bt.usd === 30 && bt.nuevo === false && !bt.caracteristicas && !/Baruch|584221758634|SKU-21536/.test(JSON.stringify(bt)), 'BT57 debe costar $30 sin caracteristicas duplicadas ni datos internos');
     const uro = pub.find((x) => x.sku === 'uro-probiotic-vaginal');
     si(/Lactobacillus acidophilus|L\. acidophilus/i.test(JSON.stringify(uro)) && /XOS/i.test(JSON.stringify(uro)) && !uro.caracteristicas, 'URO debe traer datos reales sin duplicar caracteristicas');
   });
@@ -532,10 +534,51 @@ const detVar = { s: 200, j: { data: { id: 202, tipo_producto: 'variable', varian
     si(/abrirBienvenida\(\)/.test(idx) && /skuEnUrl\(\)/.test(idx), 'modal de bienvenida debe respetar enlaces directos a producto');
     si(/dataset\.vista/.test(idx) && /id="btn-menu"/.test(idx) && /id="mob-menu"/.test(idx) && /cta-box-top/.test(idx) && /data-nuevo-resena/.test(idx), 'Vista web móvil debe aislar menú ☰, botón único Nuevo producto y ficha sin recuadro superior duplicado');
     si(/:root:not\(\[data-vista="app"\]\) \.cats-sec\{order:2/.test(idx) && /:root:not\(\[data-vista="app"\]\) \.cat\{order:3/.test(idx), 'Categorías y Catálogo deben ubicarse debajo del héroe en Vista web móvil');
-    for (const f of ['og-image.jpg', 'assets/bienvenida-nexovia.png', 'assets/bienvenida-nexovia-pc.png', 'assets/banner-contra-entrega.png', 'assets/hero-nexovia.jpg', 'assets/hero-nexovia-noche.jpg']) {
+    for (const f of ['og-image.jpg', 'assets/bienvenida-nexovia.png', 'assets/bienvenida-nexovia-pc.png', 'assets/banner-contra-entrega.png', 'assets/hero-nexovia.jpg', 'assets/hero-nexovia-noche.jpg', 'assets/calentador-biberon-portatil.jpg', 'assets/calentador-biberon-portatil-uso.jpg', 'assets/calentador-biberon-portatil-medidas.png']) {
       si(fs.existsSync(path.join(root, f)), 'falta archivo ' + f);
     }
   });
+
+  out('\n== Fase 2: Vista app móvil y registro/acceso venezolano por WhatsApp ==');
+  process.env.SESSION_SECRET = 'y'.repeat(40);
+  await t('/api/auth registro-movil y confirmar-movil: valida operadoras VE (0412/0414/0416/0424/0426), crea sesión válida para REQUIERE_CUENTA=1', async () => {
+    reset(); conAlmacen(); process.env.GOOGLE_CLIENT_ID = CID;
+    const hOrd = require(path.join(root, 'api/crear-orden.js'));
+    for (const malTel of ['04151234567', '02121234567', '04111234567', '0412123', 'abc']) {
+      eq((await auth({ method: 'POST', query: { accion: 'registro-movil' }, body: { modo: 'registro', nombre: 'María', apellido: 'López', telefono: malTel } })).s, 400);
+    }
+    eq((await auth({ method: 'POST', query: { accion: 'registro-movil' }, body: { modo: 'registro', nombre: 'M', apellido: 'L', telefono: '04121234567' } })).s, 400);
+    const reg = await auth({ method: 'POST', query: { accion: 'registro-movil' }, body: { modo: 'registro', nombre: 'María', apellido: 'López', telefono: '+58 424 7654321' } });
+    eq([reg.s, reg.j.ok, reg.j.telefono], [200, true, '0424-7654321']);
+    si(/^NX-\d{6}$/.test(reg.j.codigo) && /^https:\/\/wa\.me\/58/.test(reg.j.whatsapp_url), 'debe devolver código y enlace wa.me');
+    eq((await auth({ method: 'POST', query: { accion: 'confirmar-movil' }, body: { reto: reg.j.reto, codigo: 'NX-000000' } })).s, 401);
+    const conf = await auth({ method: 'POST', query: { accion: 'confirmar-movil' }, body: { reto: reg.j.reto, codigo: reg.j.codigo } });
+    eq([conf.s, conf.j.ok, conf.j.usuario.telefono, conf.j.usuario.verificado_wa], [200, true, '0424-7654321', true]);
+    si(/nx_sesion=.+HttpOnly/.test(conf.h['set-cookie']), 'debe emitir cookie nx_sesion HttpOnly');
+    const ck = conf.h['set-cookie'].split(';')[0];
+    const yo = await auth({ query: { accion: 'yo' }, headers: { cookie: ck } });
+    eq([yo.s, yo.j.usuario.telefono, yo.j.perfil.telefono], [200, '0424-7654321', '0424-7654321']);
+    // Compatible con REQUIERE_CUENTA=1 en /api/crear-orden y /api/mis-pedidos
+    process.env.REQUIERE_CUENTA = '1';
+    ruta(/cotizar-envio/, { s: 200, j: { data: [{ tipo_entrega: 'domicilio', shipping_type_id: 1, disponible: true, soporta_recaudo: true, precio_usd: 5 }] } });
+    ruta(/inventario/, inv([fila(21316, 10)]));
+    ruta(/\/productos\/21316$/, { s: 200, j: { data: { tipo_producto: 'simple', stock_total: 10 } } });
+    ruta(/\/ordenes$/, { s: 200, j: { data: { id: 901, productos: [{ producto_id: 21316, variante_id: null }] } } });
+    const ord = await call(hOrd, { method: 'POST', headers: { cookie: ck, 'idempotency-key': crypto.randomUUID(), 'x-vercel-forwarded-for': '8.8.9.1' }, body: { sku: 'calentador-tetero-portatil', cantidad: 1, metodo_pago: 'contra_entrega', orden_id: crypto.randomUUID(), cliente: { nombre: 'María', apellido: 'López', telefono: '04247654321' }, direccion: { state_id: 24, city_id: 149, direccion: 'Av. Principal, casa 4' } } });
+    eq([ord.s, ord.j.ok], [200, true]);
+    const mpRes = await call(hMp, { headers: { cookie: ck } });
+    eq([mpRes.s, mpRes.j.pedidos.length, mpRes.j.pedidos[0].referencia], [200, 1, ord.j.referencia]);
+    delete process.env.REQUIERE_CUENTA; delete process.env.GOOGLE_CLIENT_ID;
+  });
+  await t('index.html Vista app móvil: pantalla inicial exclusiva, modo invitado solo lectura y reinicio al salir', async () => {
+    const idx = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+    si(/id="app-gate"/.test(idx) && /id="app-gbar"/.test(idx) && /id="app-guest-go"/.test(idx), 'faltan elementos del gate y modo invitado de Vista app móvil');
+    si(/html\[data-vista="app"\]\[data-app-estado="bloqueado"\] \.app-gate\{display:flex!important\}/.test(idx), 'gate debe mostrarse exclusivo en estado bloqueado');
+    si(/html\[data-vista="app"\]\[data-app-estado="invitado"\].*\[data-buy\]/s.test(idx) && /if \(esAppInvitado\(\)\) \{ pedirAuthApp/.test(idx), 'modo invitado debe ocultar compras y bloquear abrir()');
+    si(/sessionStorage\.getItem\(APP_EST_KEY\)/.test(idx) && /if \(esAppVista\(\) && leerAppEstado\(\) === 'bloqueado'\) return/.test(idx), 'estado de app debe usar sessionStorage para reiniciar al salir por completo y no mostrar bienvenida sobre el gate');
+    si(/412\|414\|416\|424\|426/.test(idx), 'validación venezolana 0412/0414/0416/0424/0426 debe estar presente en Vista app móvil');
+  });
+  delete process.env.SESSION_SECRET;
 
   console.error = origErr; console.warn = origWarn; console.log = origLog;
   out(`\n${ok} pruebas correctas, ${mal} con fallos.`);

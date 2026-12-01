@@ -780,10 +780,133 @@ button.mob-feat:hover{border-color:var(--coral)}
   :root:not([data-vista="app"]) a,:root:not([data-vista="app"]) .btn-link,:root:not([data-vista="app"]) .tit-btn,:root:not([data-vista="app"]) .ayuda,:root:not([data-vista="app"]) .pa-v{text-decoration:none!important}
   :root:not([data-vista="app"]) .fi.full .cta-box.big{margin-top:16px}
 }
+/* ===== Fase 2: Solo Vista app móvil (data-vista="app") ===== */
+.app-gate,.app-gbar,.app-guest-btn-hdr{display:none}
+html[data-vista="app"][data-app-estado="bloqueado"] .pwa,
+html[data-vista="app"][data-app-estado="bloqueado"] .top,
+html[data-vista="app"][data-app-estado="bloqueado"] .hdr,
+html[data-vista="app"][data-app-estado="bloqueado"] .nav,
+html[data-vista="app"][data-app-estado="bloqueado"] main,
+html[data-vista="app"][data-app-estado="bloqueado"] .ft,
+html[data-vista="app"][data-app-estado="bloqueado"] .mnav,
+html[data-vista="app"][data-app-estado="bloqueado"] #ai,
+html[data-vista="app"][data-app-estado="bloqueado"] #pa-banner,
+html[data-vista="app"][data-app-estado="bloqueado"] #mob-menu{display:none!important}
+html[data-vista="app"][data-app-estado="bloqueado"] body{padding-bottom:0}
+html[data-vista="app"][data-app-estado="bloqueado"] .app-gate{display:flex!important}
+html[data-vista="app"][data-app-estado="invitado"] .app-gbar{display:flex!important}
+html[data-vista="app"][data-app-estado="invitado"] .app-guest-btn-hdr{display:inline-flex!important}
+html[data-vista="app"][data-app-estado="invitado"] .top,
+html[data-vista="app"][data-app-estado="invitado"] .nav,
+html[data-vista="app"][data-app-estado="invitado"] .trust,
+html[data-vista="app"][data-app-estado="invitado"] .hero,
+html[data-vista="app"][data-app-estado="invitado"] .wk,
+html[data-vista="app"][data-app-estado="invitado"] .cmpx,
+html[data-vista="app"][data-app-estado="invitado"] .banner,
+html[data-vista="app"][data-app-estado="invitado"] .how,
+html[data-vista="app"][data-app-estado="invitado"] .ft,
+html[data-vista="app"][data-app-estado="invitado"] .mnav,
+html[data-vista="app"][data-app-estado="invitado"] #ai,
+html[data-vista="app"][data-app-estado="invitado"] #pa-banner,
+html[data-vista="app"][data-app-estado="invitado"] #btn-cuenta,
+html[data-vista="app"][data-app-estado="invitado"] #btn-menu,
+html[data-vista="app"][data-app-estado="invitado"] #mob-menu,
+html[data-vista="app"][data-app-estado="invitado"] [data-buy],
+html[data-vista="app"][data-app-estado="invitado"] [data-share],
+html[data-vista="app"][data-app-estado="invitado"] [data-share-card],
+html[data-vista="app"][data-app-estado="invitado"] .btn-sh,
+html[data-vista="app"][data-app-estado="invitado"] .cmp,
+html[data-vista="app"][data-app-estado="invitado"] .cta-box{display:none!important}
+html[data-vista="app"][data-app-estado="invitado"] body{padding-bottom:24px}
+html[data-vista="app"][data-app-estado="autenticado"] .app-gate,
+html[data-vista="app"][data-app-estado="autenticado"] .app-gbar,
+html[data-vista="app"][data-app-estado="autenticado"] .app-guest-btn-hdr{display:none!important}
+.app-gate{position:fixed;inset:0;z-index:85;overflow-y:auto;background:var(--bg-page);padding:max(20px,env(safe-area-inset-top,20px)) 16px max(28px,env(safe-area-inset-bottom,28px));align-items:flex-start;justify-content:center}
+.app-gate-card{width:min(440px,100%);margin:auto 0;background:var(--hdr);border:1px solid var(--line);border-radius:24px;padding:24px 20px;box-shadow:0 20px 56px rgba(14,24,34,.16);display:grid;gap:14px}
+.app-gate-hd{text-align:center;display:grid;gap:6px;justify-items:center}
+.app-gate-hd img{height:46px;width:auto}
+.app-gate-hd b{font-family:var(--font-disp);font-size:21px;font-weight:800;color:var(--head);letter-spacing:-.02em}
+.app-gate-hd p{margin:0;font-size:13.5px;color:var(--muted);max-width:34ch}
+.app-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;background:var(--cream);border:1px solid var(--line);border-radius:14px}
+.app-tabs button{all:unset;cursor:pointer;text-align:center;padding:10px 8px;border-radius:11px;font-family:var(--font-disp);font-size:14px;font-weight:700;color:var(--muted)}
+.app-tabs button[aria-selected="true"]{background:var(--field);color:var(--head);box-shadow:0 3px 10px rgba(20,35,46,.08)}
+.app-ses-card{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:16px;background:rgba(44,93,118,.08);border:1.5px solid var(--head)}
+.app-ses-card[hidden]{display:none}
+.app-ses-u{display:flex;align-items:center;gap:10px}.app-ses-u b{display:block;font-size:14.5px;color:var(--head)}.app-ses-u small{display:block;font-size:12px;color:var(--muted)}
+.app-ses-acts{display:grid;grid-template-columns:1fr auto;gap:8px}
+.app-panel{display:grid;gap:12px}.app-panel[hidden]{display:none}
+.app-div{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;font-weight:600;margin:2px 0}
+.app-div::before,.app-div::after{content:"";flex:1;height:1px;background:var(--line)}
+.app-form{display:grid;gap:10px}
+.app-form label{display:block;font-size:13px;font-weight:600;color:var(--head)}
+.app-form input{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink)}
+.app-form input:focus{border-color:var(--coral);outline:0}
+.app-hint{display:block;margin-top:4px;font-size:12px;color:var(--muted);font-weight:400}
+.app-wa-box{display:grid;gap:10px;padding:14px;border-radius:16px;background:var(--cream);border:1.5px solid var(--coral)}
+.app-wa-box[hidden]{display:none}
+.app-wa-cod{display:block;text-align:center;font-family:var(--font-disp);font-size:20px;font-weight:800;letter-spacing:.08em;color:var(--head);background:var(--field);border:1px dashed var(--head);border-radius:10px;padding:8px}
+.app-guest-btn{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;text-align:center;padding:12px 14px;border-radius:12px;border:1.5px dashed var(--line);color:var(--head);font-size:13.5px;font-weight:700;background:transparent}
+.app-guest-btn:hover{border-color:var(--coral);background:rgba(237,127,97,.07)}
+.app-gbar{align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;background:var(--warn-bg);color:var(--warn-ink);border-bottom:1px solid var(--warn-bd);font-size:13px;font-weight:600}
+.app-gbar button{border:0;background:var(--coral);color:#fff;font:inherit;font-size:12.5px;font-weight:700;padding:7px 13px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.app-guest-btn-hdr{border:1.5px solid var(--coral);background:rgba(237,127,97,.12);color:var(--coral-tx);font:inherit;font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.app-guest-cta{margin-top:14px;padding:14px;border:1.5px solid var(--coral);border-radius:14px;background:var(--cream);display:grid;gap:8px;text-align:center}
+.app-guest-cta b{font-size:15px;color:var(--head)}.app-guest-cta span{font-size:13px;color:var(--muted)}
 </style>
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
+<section class="app-gate" id="app-gate" aria-label="Acceso a Nexovia App">
+<div class="app-gate-card">
+<div class="app-gate-hd">
+<img src="assets/isotipo.png" alt="" width="56" height="47">
+<b>Nexovia Store App</b>
+<p>Inicia sesión o regístrate para comprar con Pago Contra Entrega y ver tus pedidos.</p>
+</div>
+<div class="app-ses-card" id="app-ses-card" hidden>
+<div class="app-ses-u"><span id="app-ses-av"></span><span><b id="app-ses-nm"></b><small id="app-ses-sub"></small></span></div>
+<div class="app-ses-acts">
+<button type="button" class="btn" id="app-ses-go">Entrar a mi cuenta</button>
+<button type="button" class="btn alt" id="app-ses-out">Otra cuenta</button>
+</div>
+</div>
+<p class="msg" id="app-gate-msg" role="status" aria-live="polite"></p>
+<div class="app-tabs" role="tablist" aria-label="Tipo de acceso">
+<button type="button" role="tab" id="app-tab-in" aria-selected="true" aria-controls="app-panel-in">Iniciar sesión</button>
+<button type="button" role="tab" id="app-tab-reg" aria-selected="false" aria-controls="app-panel-reg">Registrarme</button>
+</div>
+<div class="app-panel" id="app-panel-in" role="tabpanel" aria-labelledby="app-tab-in">
+<div class="aviso-iab" id="app-iab-in" hidden><b>Ábrelo en Chrome o Safari.</b> Google no permite iniciar sesión dentro de Instagram, TikTok o WhatsApp.<button class="btn alt" type="button" id="app-copy-in">Copiar enlace</button></div>
+<div id="app-g-in" class="g-btn"></div>
+<div class="app-div">o ingresa con tu celular venezolano</div>
+<form class="app-form" id="app-in-f" novalidate>
+<label>Teléfono celular<input id="app-in-tel" type="tel" inputmode="tel" maxlength="20" placeholder="0412-1234567" autocomplete="tel" required><span class="app-hint">Operadoras válidas: 0412, 0414, 0416, 0424 o 0426</span></label>
+<button type="submit" class="btn" id="app-in-go">Confirmar por WhatsApp</button>
+</form>
+</div>
+<div class="app-panel" id="app-panel-reg" role="tabpanel" aria-labelledby="app-tab-reg" hidden>
+<form class="app-form" id="app-reg-f" novalidate>
+<label>Nombre<input id="app-reg-nom" type="text" maxlength="50" placeholder="Tu nombre" autocomplete="given-name" required></label>
+<label>Apellido<input id="app-reg-ape" type="text" maxlength="50" placeholder="Tu apellido" autocomplete="family-name" required></label>
+<label>Celular venezolano<input id="app-reg-tel" type="tel" inputmode="tel" maxlength="20" placeholder="0412-1234567" autocomplete="tel" required><span class="app-hint">Solo líneas móviles 0412, 0414, 0416, 0424 o 0426</span></label>
+<button type="submit" class="btn" id="app-reg-go">Registrarme y confirmar por WhatsApp</button>
+</form>
+<div class="app-div">o regístrate con Google</div>
+<div id="app-g-reg" class="g-btn"></div>
+</div>
+<div class="app-wa-box" id="app-wa-box" hidden>
+<b>Confirmación por WhatsApp</b>
+<span style="font-size:13px;color:var(--muted)">1. Envía este mensaje desde tu WhatsApp (<span id="app-wa-tel"></span>) con tu código:</span>
+<span class="app-wa-cod" id="app-wa-cod"></span>
+<a class="btn wa" id="app-wa-link" href="#" target="_blank" rel="noopener noreferrer">1. Enviar confirmación por WhatsApp</a>
+<label style="font-size:13px;font-weight:600;color:var(--head)">Código de confirmación<input id="app-wa-inp" type="text" maxlength="12" autocomplete="off" style="display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink)"></label>
+<button type="button" class="btn" id="app-wa-ok">2. Ya envié mi WhatsApp · Entrar</button>
+<button type="button" class="btn alt" id="app-wa-back">Volver y editar datos</button>
+</div>
+<button type="button" class="app-guest-btn" id="app-guest-go">Entrar como invitado (solo ver productos)</button>
+</div>
+</section>
+<div class="app-gbar" id="app-gbar"><span>Modo invitado · Solo ver productos</span><button type="button" data-app-auth="reg">Registrarme / Ingresar</button></div>
 <aside class="pwa" id="pwa" hidden role="region" aria-label="Instalar la app de Nexovia">
 <img src="assets/isotipo.png" alt="" width="30" height="25">
 <div class="pwa-t"><b>Descarga la app de Nexovia</b><span id="pwa-guia" hidden></span></div>
@@ -806,6 +929,7 @@ button.mob-feat:hover{border-color:var(--coral)}
 <input type="search" placeholder="Busca productos…" aria-label="Buscar productos">
 <button type="submit" aria-label="Buscar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></form>
 <div class="icons">
+<button class="app-guest-btn-hdr" type="button" id="app-btn-login" data-app-auth="in">Ingresar</button>
 <button class="acct" type="button" id="btn-cuenta" hidden aria-label="Mi cuenta"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span class="tx" id="cta-t">Ingresar</span></button>
 <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar tema" title="Cambiar tema"><span aria-hidden="true">☾</span></button>
 <button class="menu-ico" type="button" id="btn-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="mob-menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -1100,6 +1224,14 @@ baby:CAT_ICONS.bebes};
 const $ = (i) => document.getElementById(i);
 const _esAppVista = (() => { try { const sp = new URLSearchParams(location.search); return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true || sp.get('origen') === 'app'; } catch (e) { return false; } })();
 document.documentElement.dataset.vista = _esAppVista ? 'app' : 'web';
+const esAppVista = () => document.documentElement.dataset.vista === 'app';
+const APP_EST_KEY = 'nx-app-estado';
+const leerAppEstado = () => {
+  if (!esAppVista()) return 'libre';
+  try { const v = sessionStorage.getItem(APP_EST_KEY); return (v === 'autenticado' || v === 'invitado') ? v : 'bloqueado'; } catch (e) { return 'bloqueado'; }
+};
+const esAppInvitado = () => esAppVista() && leerAppEstado() === 'invitado';
+if (esAppVista()) document.documentElement.dataset.appEstado = leerAppEstado();
 const esWebMovil = () => document.documentElement.dataset.vista !== 'app' && window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = (n) => n.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -1142,10 +1274,14 @@ const ICO_SH = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stro
 const ICO_ZOOM = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>';
 function pintarGrid() {
   const q = consulta.trim().toLowerCase(), l = productos.filter((p) => (filtro === 'todos' || p.categoria === filtro) && (!q || (p.titulo + ' ' + p.descripcion).toLowerCase().includes(q)));
+  const inv = esAppInvitado();
   grid.setAttribute('aria-busy', 'false'); grid.innerHTML = l.length ? l.map((p) =>
     '<article class="card"><button type="button" class="img img-btn" data-ficha="' + esc(p.sku) + '" aria-label="Ver ficha de ' + esc(p.titulo) + '">' + (etiqueta(p) ? '<span class="tag">' + esc(etiqueta(p)) + '</span>' : '') + media(p) + '</button>' +
     '<h3><button type="button" class="tit-btn" data-ficha="' + esc(p.sku) + '">' + esc(p.titulo) + '</button></h3>' + precios(p) + '<p class="vchip">' + esc(CHIP_TXT) + '</p>' +
-    '<div class="acts"><button class="btn" type="button" data-buy="' + esc(p.sku) + '">Comprar ahora</button><button class="btn-link btn-sh" type="button" data-share-card="' + esc(p.sku) + '">' + ICO_SH + ' Compartir producto</button></div></article>').join('')
+    (inv
+      ? '<div class="acts"><button class="btn alt" type="button" data-ficha="' + esc(p.sku) + '">Ver producto</button><button class="btn" type="button" data-app-auth="reg">Regístrate para comprar</button></div></article>'
+      : '<div class="acts"><button class="btn" type="button" data-buy="' + esc(p.sku) + '">Comprar ahora</button><button class="btn-link btn-sh" type="button" data-share-card="' + esc(p.sku) + '">' + ICO_SH + ' Compartir producto</button></div></article>')
+  ).join('')
     : '<p class="grid-empty">No encontramos productos con esa búsqueda o categoría.</p>';
   if (grid) grid.scrollLeft = 0;
   const gnav = $('grid-nav');
@@ -1233,9 +1369,12 @@ const bloqueAd = (v) => Array.isArray(v) ? '<ul>' + lis(v) + '</ul>' : '<p>' + e
 function fichaP(sku, completa, ir) {
   const p = prod(sku); if (!p) return;
   const dlg = $('fi'); dlg.classList.toggle('full', !!completa);
-  const puedeCmp = productos.filter((x) => x.categoria === p.categoria).length >= 2;
+  const inv = esAppInvitado();
+  const puedeCmp = !inv && productos.filter((x) => x.categoria === p.categoria).length >= 2;
   const pagos = '<ul class="pay"><li><b>Pago Contra Entrega:</b> pagas cuando recibes tu pedido.</li>' + (ANT_ON ? '<li><b>Pago Directo Anticipado:</b> pagas ahora (' + esc(metodos().map(([, m]) => m.nombre).join(', ')) + ') y despachamos al verificar tu pago.</li>' : '') + '</ul>';
-  const buy = '<div class="acts"><button class="btn" type="button" data-buy="' + esc(p.sku) + '">Comprar ahora</button></div><button class="btn alt btn-sh" type="button" data-share="' + esc(p.sku) + '" style="margin-top:10px;width:100%">' + ICO_SH + ' Compartir este producto</button>';
+  const buy = inv
+    ? '<div class="app-guest-cta"><b>Modo invitado</b><span>Regístrate o inicia sesión para comprar este producto y ver todas las opciones.</span><button class="btn" type="button" data-app-auth="reg">Registrarme para comprar</button></div>'
+    : '<div class="acts"><button class="btn" type="button" data-buy="' + esc(p.sku) + '">Comprar ahora</button></div><button class="btn alt btn-sh" type="button" data-share="' + esc(p.sku) + '" style="margin-top:10px;width:100%">' + ICO_SH + ' Compartir este producto</button>';
   if (!completa) {
     $('fi-b').innerHTML = '<div class="fi-g"><div>' + fotoFicha(p) + '</div><div><h3>' + esc(p.titulo) + '</h3>' + (p.usd_antes ? '<span class="save">Ahorras ' + ahorro(p) + ' %</span>' : '') +
       '<p class="desc" style="margin-left:0">' + esc(p.descripcion) + '</p>' + precios(p) + '<ul class="ben" style="margin-left:0">' + lis(p.beneficios.slice(0, 4)) + '</ul>' +
@@ -1253,13 +1392,13 @@ function fichaP(sku, completa, ir) {
     const carac = (p.caracteristicas || []).length ? '<h4>Características del producto</h4><ul class="carac">' + p.caracteristicas.map((c) => '<li><b>' + esc(c.t) + '</b><span>' + esc(c.d) + '</span></li>').join('') + '</ul>' : '';
     $('fi-b').innerHTML = '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button class="btn alt sm" type="button" data-backficha="' + esc(p.sku) + '">← Volver al resumen</button>' + (fiHist ? '<button class="btn alt sm" type="button" data-ver-tienda>Ver toda la tienda</button>' : '') + (puedeCmp ? '<button class="btn alt sm" type="button" data-cmpficha="' + esc(p.sku) + '">Comparar en categoría</button>' : '') + '</div>' +
       '<div class="fi-g" style="margin-top:12px"><div>' + fotoFicha(p) + '</div><div><h3>' + esc(p.titulo) + '</h3>' + (p.usd_antes ? '<span class="save">Ahorras ' + ahorro(p) + ' %</span>' : '') + precios(p) +
-      '<h4>Opciones de pago</h4>' + pagos + '<div class="cta-box cta-box-top"><b>Aquí puedes comprar ahora</b>' + buy + '</div></div></div>' +
+      '<h4>Opciones de pago</h4>' + pagos + (inv ? buy : '<div class="cta-box cta-box-top"><b>Aquí puedes comprar ahora</b>' + buy + '</div>') + '</div></div>' +
       '<h4 id="fi-porque">¿Por qué debes comprarlo?</h4><div class="largo">' + parr + '</div>' + ad + como +
       ((p.beneficios || []).length ? '<h4>Beneficios</h4><ul class="ben" style="margin-left:0">' + lis(p.beneficios) + '</ul>' : '') + carac + vars +
       ((p.desventajas || []).length ? '<h4>A tener en cuenta</h4><ul class="neg">' + lis(p.desventajas) + '</ul>' : '') +
       '<h4>Ficha técnica</h4><table class="spec">' + Object.entries(p.specs || {}).map(([k, v]) => '<tr><th scope="row">' + esc(k) + '</th><td>' + esc(v) + '</td></tr>').join('') + '</table>' +
       (p.aviso ? '<p class="aviso">' + esc(p.aviso) + '</p>' : '') +
-      '<div class="cta-box big"><b>Aquí puedes comprar ahora</b><span>' + PAGO_TXT + ' · Envío a domicilio en ciudades con cobertura</span>' + buy + '</div>' +
+      (inv ? buy : '<div class="cta-box big"><b>Aquí puedes comprar ahora</b><span>' + PAGO_TXT + ' · Envío a domicilio en ciudades con cobertura</span>' + buy + '</div>') +
       '<div class="resenas" id="resenas-box"></div>';
   }
   aplicarStock(); if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; requestAnimationFrame(() => { if (dlg.open && !ir) dlg.scrollTop = 0; }); if (completa) cargarResenas(p.sku, ir === 'resena');
@@ -1500,6 +1639,7 @@ function cerrarBienvenida(irAProductos) {
 }
 function abrirBienvenida() {
   if (!wl || wl.open || skuEnUrl() || location.hash === '#rastreo') return;
+  if (esAppVista() && leerAppEstado() === 'bloqueado') return;
   try { if (sessionStorage.getItem('nx-wl-off') === '1') return; } catch (e) {}
   if ($('fi').open || $('co').open || $('rs').open || $('lg').open || $('pf').open || $('mp').open || $('lb').open) return;
   try { wl.showModal(); } catch (e) {}
@@ -1670,6 +1810,7 @@ form.querySelectorAll('input[name="metodo_pago"]').forEach((r) => r.addEventList
 pmet.addEventListener('change', datosPago);
 
 function abrir(sku) {
+  if (esAppInvitado()) { pedirAuthApp('reg', 'Regístrate o inicia sesión para poder comprar.'); return; }
   if (sinVenta(stk(sku))) return;
   cur = { p: productos.find((x) => x.sku === sku), qty: 1, oid: uuid(), key: uuid(), sig: '', envio: null, envMsg: '' };
   $('ok').hidden = true; $('co-form-wrap').hidden = false; msg.textContent = ''; msg.className = 'msg'; go.disabled = false;
@@ -1793,7 +1934,7 @@ function avatarEl(u) { // foto propia o de Google; si no hay, un círculo con la
   const d = document.createElement('span'); d.className = 'av ini'; d.textContent = iniciales(u && u.nombre); return d;
 }
 function pintarCuenta() {
-  if (!sesion.cid) { btnC.hidden = true; return; }
+  if (!sesion.cid && !sesion.usuario) { btnC.hidden = true; return; }
   btnC.hidden = false; const u = sesion.usuario; btnC.textContent = ''; btnC.setAttribute('aria-haspopup', u ? 'menu' : 'dialog'); btnC.setAttribute('aria-expanded', 'false');
   if (u) btnC.appendChild(avatarEl(u)); else btnC.insertAdjacentHTML('beforeend', '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>');
   const t = document.createElement('span'); t.className = 'tx'; t.textContent = u ? 'Mi cuenta' : 'Ingresar'; btnC.appendChild(t);
@@ -1802,15 +1943,16 @@ function pintarCuenta() {
 function prefill() {
   const u = sesion.usuario, pf = sesion.perfil || {}; if (!u) return;
   const set = (id, v) => { const el = $(id); if (el && v && !el.value) el.value = v; };
-  set('nombre', pf.nombre || u.nombres || u.nombre); set('apellido', pf.apellido || u.apellidos); set('telefono', pf.telefono); set('direccion', pf.direccion); set('referencia', pf.referencia);
+  set('nombre', pf.nombre || u.nombres || u.nombre); set('apellido', pf.apellido || u.apellidos); set('telefono', pf.telefono || u.telefono); set('direccion', pf.direccion); set('referencia', pf.referencia);
   if (pf.estado_id && !selE.value && [...selE.options].some((o) => o.value === String(pf.estado_id))) { // última entrega: estado y ciudad
     selE.value = String(pf.estado_id); selE.dispatchEvent(new Event('change'));
     let n = 0; const iv = setInterval(() => { if ([...selC.options].some((o) => o.value === String(pf.ciudad_id))) { selC.value = String(pf.ciudad_id); selC.dispatchEvent(new Event('change')); clearInterval(iv); } else if (++n > 25) clearInterval(iv); }, 150);
   }
 }
 function aplicarYo(j) {
-  sesion.usuario = j.usuario || null; sesion.perfil = j.perfil || null; sesion.requiere = !!j.requiere_cuenta; sesion.cid = j.google_client_id || ''; pintarCuenta();
+  sesion.usuario = j.usuario || null; sesion.perfil = j.perfil || null; sesion.requiere = !!j.requiere_cuenta; sesion.cid = j.google_client_id || ''; sesion.wa_auth = !!j.whatsapp_auth; pintarCuenta();
   if (sesion.usuario) { refrescarActual(); iniciarPulso(); }
+  if (typeof actualizarAppUI === 'function') actualizarAppUI();
 }
 if (!local) getJSON(CONFIG.API_AUTH + '?accion=yo').then(aplicarYo).catch(() => {});
 function cargarGSI() {
@@ -1849,7 +1991,7 @@ function entrarGoogle(resp) {
   fetch(CONFIG.API_AUTH + '?accion=google', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ credential: resp.credential }) })
     .then((r) => r.json().catch(() => ({})).then((j) => ({ ok: r.ok, j })))
     .then((x) => { if (!x.ok) throw x.j; return getJSON(CONFIG.API_AUTH + '?accion=yo'); })
-    .then((j) => { aplicarYo(j); if (lg.open) lg.close(); ms.forEach((m) => { m.textContent = ''; }); prefill(); if (cur && dlg.open) pintarCoG(); const f = tras; tras = null; if (f) f(); })
+    .then((j) => { aplicarYo(j); if (lg.open) lg.close(); ms.forEach((m) => { m.textContent = ''; }); prefill(); if (cur && dlg.open) pintarCoG(); if (esAppVista()) ponerAppEstado('autenticado'); const f = tras; tras = null; if (f) f(); })
     .catch((err) => { ms.forEach((m) => { m.className = 'msg err'; m.textContent = (err && err.message) || 'No pudimos iniciar sesión. Inténtalo de nuevo.'; }); });
 }
 $('lg-x').onclick = () => lg.close(); lg.addEventListener('click', (e) => { if (e.target === lg) lg.close(); });
@@ -1870,7 +2012,7 @@ am.addEventListener('click', (e) => {
 });
 $('mp-x').onclick = () => mp.close(); mp.addEventListener('click', (e) => { if (e.target === mp) mp.close(); });
 $('mp-man').onclick = () => { mp.close(); abrirRastreo(); };
-function cerrarSesion() { fetch(CONFIG.API_AUTH + '?accion=salir', { method: 'POST' }).finally(() => { sesion.usuario = null; sesion.perfil = null; pintarCuenta(); if (mp.open) mp.close(); if (pf.open) pf.close(); }); }
+function cerrarSesion() { fetch(CONFIG.API_AUTH + '?accion=salir', { method: 'POST' }).finally(() => { sesion.usuario = null; sesion.perfil = null; pintarCuenta(); if (mp.open) mp.close(); if (pf.open) pf.close(); if (esAppVista()) { try { sessionStorage.removeItem('nx-app-wa'); } catch (e) {} ponerAppEstado('bloqueado'); } else if (typeof actualizarAppUI === 'function') actualizarAppUI(); }); }
 $('mp-out').onclick = cerrarSesion;
 
 /* ---------- Perfil: foto, datos de entrega y «Tu pedido actual» ---------- */
@@ -2186,6 +2328,146 @@ if (CONFIG.WHATSAPP) { const w = document.querySelector('.soc a[aria-label="What
     try { localStorage.setItem('nx-theme', tema); } catch (e) {}
   });
 }
+/* ---------- Fase 2: Solo Vista app móvil (gate, registro venezolano 0412/0414/0416/0424/0426 + WhatsApp/Google, modo invitado) ---------- */
+const APP_WA_KEY = 'nx-app-wa';
+let appReto = null;
+function validarTelVeLocal(v) {
+  let d = String(v || '').replace(/\D/g, '');
+  if (d.startsWith('58') && d.length === 12) d = '0' + d.slice(2);
+  if (!/^0(412|414|416|424|426)\d{7}$/.test(d)) return null;
+  return d.slice(0, 4) + '-' + d.slice(4);
+}
+function ponerAppMsg(txt, esErr) {
+  const m = $('app-gate-msg'); if (!m) return;
+  m.className = 'msg' + (esErr ? ' err' : ''); m.textContent = txt || '';
+}
+function seleccionarTabApp(tab) {
+  const esReg = tab === 'reg';
+  if ($('app-tab-in')) $('app-tab-in').setAttribute('aria-selected', esReg ? 'false' : 'true');
+  if ($('app-tab-reg')) $('app-tab-reg').setAttribute('aria-selected', esReg ? 'true' : 'false');
+  if ($('app-panel-in')) $('app-panel-in').hidden = esReg;
+  if ($('app-panel-reg')) $('app-panel-reg').hidden = !esReg;
+  if (sesion.cid && !enApp) {
+    const cont = esReg ? $('app-g-reg') : $('app-g-in');
+    if (cont && !cont.dataset.gOk) { montarGoogle(cont, $('app-gate-msg')); cont.dataset.gOk = '1'; }
+  }
+}
+function mostrarPasoWaApp(datos) {
+  const box = $('app-wa-box'); if (!box) return;
+  if (!datos) {
+    appReto = null; box.hidden = true;
+    try { sessionStorage.removeItem(APP_WA_KEY); } catch (e) {}
+    return;
+  }
+  appReto = datos;
+  $('app-wa-tel').textContent = datos.telefono || '';
+  $('app-wa-cod').textContent = datos.codigo || '';
+  $('app-wa-link').href = datos.whatsapp_url || '#';
+  $('app-wa-inp').value = datos.codigo || '';
+  box.hidden = false;
+  try { sessionStorage.setItem(APP_WA_KEY, JSON.stringify(datos)); } catch (e) {}
+}
+function ponerAppEstado(st) {
+  if (!esAppVista()) return;
+  document.documentElement.dataset.appEstado = st;
+  try {
+    if (st === 'bloqueado') sessionStorage.removeItem(APP_EST_KEY);
+    else sessionStorage.setItem(APP_EST_KEY, st);
+  } catch (e) {}
+  if (st === 'autenticado') mostrarPasoWaApp(null);
+  if (productos.length) pintarTodo();
+  actualizarAppUI();
+  if (st !== 'bloqueado') setTimeout(abrirBienvenida, 180);
+}
+function pedirAuthApp(tab, aviso) {
+  if (!esAppVista()) return pedirLogin();
+  if ($('fi') && $('fi').open) $('fi').close();
+  if (dlg && dlg.open) dlg.close();
+  ponerAppEstado('bloqueado');
+  seleccionarTabApp(tab === 'in' ? 'in' : 'reg');
+  if (aviso) ponerAppMsg(aviso, false);
+}
+function actualizarAppUI() {
+  if (!esAppVista()) return;
+  const st = leerAppEstado(), u = sesion.usuario;
+  document.documentElement.dataset.appEstado = st;
+  const sc = $('app-ses-card');
+  if (sc) {
+    sc.hidden = !(st === 'bloqueado' && u);
+    if (u && st === 'bloqueado') {
+      $('app-ses-av').textContent = ''; $('app-ses-av').appendChild(avatarEl(u));
+      $('app-ses-nm').textContent = u.nombre || 'Mi cuenta';
+      $('app-ses-sub').textContent = u.email || u.telefono || 'Sesión guardada';
+    }
+  }
+  if ($('app-iab-in')) $('app-iab-in').hidden = !enApp;
+  if ($('app-g-in')) $('app-g-in').hidden = enApp || !sesion.cid;
+  if ($('app-g-reg')) $('app-g-reg').hidden = enApp || !sesion.cid;
+  if (st === 'bloqueado' && sesion.cid && !enApp) {
+    const esReg = $('app-tab-reg') && $('app-tab-reg').getAttribute('aria-selected') === 'true';
+    const cont = esReg ? $('app-g-reg') : $('app-g-in');
+    if (cont && !cont.dataset.gOk) { montarGoogle(cont, $('app-gate-msg')); cont.dataset.gOk = '1'; }
+  }
+}
+if (esAppVista()) {
+  if ($('app-tab-in')) $('app-tab-in').onclick = () => { ponerAppMsg(''); seleccionarTabApp('in'); };
+  if ($('app-tab-reg')) $('app-tab-reg').onclick = () => { ponerAppMsg(''); seleccionarTabApp('reg'); };
+  if ($('app-copy-in')) $('app-copy-in').onclick = () => { const b = $('app-copy-in'); (navigator.clipboard ? navigator.clipboard.writeText(location.href) : Promise.reject()).then(() => { b.textContent = '¡Enlace copiado!'; }).catch(() => { b.textContent = location.href; }); };
+  if ($('app-ses-go')) $('app-ses-go').onclick = () => { ponerAppMsg(''); ponerAppEstado('autenticado'); };
+  if ($('app-ses-out')) $('app-ses-out').onclick = cerrarSesion;
+  if ($('app-guest-go')) $('app-guest-go').onclick = () => { ponerAppMsg(''); mostrarPasoWaApp(null); ponerAppEstado('invitado'); };
+  if ($('app-wa-back')) $('app-wa-back').onclick = () => { mostrarPasoWaApp(null); ponerAppMsg(''); };
+  const enviarMovil = (modo, nombre, apellido, telRaw, btn) => {
+    const tel = validarTelVeLocal(telRaw);
+    if (!tel) { ponerAppMsg('Ingresa un celular venezolano válido: 0412, 0414, 0416, 0424 o 0426 + 7 dígitos.', true); return; }
+    if (modo === 'registro' && ((nombre || '').trim().length < 2 || (apellido || '').trim().length < 2)) {
+      ponerAppMsg('Escribe tu nombre y apellido para registrarte.', true); return;
+    }
+    if (btn) btn.disabled = true;
+    ponerAppMsg('Generando confirmación por WhatsApp…', false);
+    fetch(CONFIG.API_AUTH + '?accion=registro-movil', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ modo, nombre: (nombre || '').trim(), apellido: (apellido || '').trim(), telefono: tel })
+    })
+      .then((r) => r.json().catch(() => ({})).then((j) => ({ ok: r.ok, j })))
+      .then((x) => { if (!x.ok) throw x.j; ponerAppMsg(''); mostrarPasoWaApp(x.j); })
+      .catch((err) => ponerAppMsg((err && err.message) || 'No pudimos iniciar la confirmación por WhatsApp.', true))
+      .finally(() => { if (btn) btn.disabled = false; });
+  };
+  if ($('app-in-f')) $('app-in-f').addEventListener('submit', (e) => {
+    e.preventDefault(); enviarMovil('login', '', '', $('app-in-tel').value, $('app-in-go'));
+  });
+  if ($('app-reg-f')) $('app-reg-f').addEventListener('submit', (e) => {
+    e.preventDefault(); enviarMovil('registro', $('app-reg-nom').value, $('app-reg-ape').value, $('app-reg-tel').value, $('app-reg-go'));
+  });
+  if ($('app-wa-ok')) $('app-wa-ok').onclick = () => {
+    if (!appReto || !appReto.reto) return ponerAppMsg('Primero genera tu código de confirmación.', true);
+    const btn = $('app-wa-ok'); btn.disabled = true; ponerAppMsg('Verificando sesión…', false);
+    fetch(CONFIG.API_AUTH + '?accion=confirmar-movil', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ reto: appReto.reto, codigo: ($('app-wa-inp').value || '').trim() })
+    })
+      .then((r) => r.json().catch(() => ({})).then((j) => ({ ok: r.ok, j })))
+      .then((x) => {
+        if (!x.ok) throw x.j;
+        sesion.usuario = x.j.usuario || null; sesion.perfil = x.j.perfil || null;
+        pintarCuenta(); prefill(); if (cur && dlg.open) pintarCoG();
+        ponerAppMsg(''); ponerAppEstado('autenticado');
+      })
+      .catch((err) => ponerAppMsg((err && err.message) || 'No pudimos verificar el código.', true))
+      .finally(() => { btn.disabled = false; });
+  };
+  try {
+    const savedWa = sessionStorage.getItem(APP_WA_KEY);
+    if (savedWa && leerAppEstado() === 'bloqueado') mostrarPasoWaApp(JSON.parse(savedWa));
+  } catch (e) {}
+  actualizarAppUI();
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-app-auth]'); if (!b) return;
+  pedirAuthApp(b.dataset.appAuth === 'in' ? 'in' : 'reg');
+});
+
 /* ---------- Revelado suave al hacer scroll ---------- */
 const reveal = () => {
   const els = document.querySelectorAll('.reveal:not(.in)');
