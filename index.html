@@ -60,44 +60,46 @@ a{color:inherit;text-decoration:none}
 .cur button[aria-pressed="true"]{background:#fff;color:var(--teal)}
 .cur button:focus-visible{outline:3px solid var(--coral);outline-offset:-3px}
 /* header principal */
-.hdr{background:var(--hdr);border-bottom:1px solid var(--line)}
-.hdr .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:36px;padding-top:16px;padding-bottom:16px}
-.brand{display:flex;align-items:center;gap:10px}
-.brand img{height:50px;width:auto;display:block}
-.brand .n{display:flex;flex-direction:column;line-height:1}
-.brand .n b{font-size:26px;font-weight:800;letter-spacing:.01em;color:var(--ink)}
-.brand .n span{font-size:15px;font-weight:500;letter-spacing:.14em;color:var(--ink);opacity:.85;margin-top:5px;text-align:center}
-.search{display:flex;max-width:620px;width:100%;margin:0 auto;border:1.5px solid var(--line);border-radius:999px;background:var(--field);overflow:hidden}
+.hdr{background:var(--hdr);border-bottom:1px solid var(--line);overflow-x:clip}
+.hdr .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:14px;padding-bottom:14px;min-width:0}
+.brand{display:flex;align-items:center;gap:9px;min-width:0;flex:0 1 auto}
+.brand img{height:46px;width:auto;display:block;flex:none}
+.brand .n{display:flex;flex-direction:column;line-height:1;min-width:0}
+.brand .n b{font-size:clamp(18px,4.4vw,25px);font-weight:800;letter-spacing:.01em;color:var(--ink);white-space:nowrap}
+.brand .n span{font-size:clamp(10px,2.4vw,14px);font-weight:500;letter-spacing:.14em;color:var(--ink);opacity:.85;margin-top:4px;text-align:center}
+.search{display:flex;flex:1 1 280px;max-width:580px;width:100%;min-width:0;margin:0 auto;border:1.5px solid var(--line);border-radius:999px;background:var(--field);overflow:hidden;box-sizing:border-box}
 .search:focus-within{border-color:var(--coral)}
-.search input{flex:1;min-width:0;border:0;background:transparent;font:inherit;color:var(--ink);padding:12px 20px;outline:0}
+.search input{flex:1 1 auto;min-width:0;width:100%;border:0;background:transparent;font:inherit;color:var(--ink);padding:11px 16px;outline:0}
 .search input::placeholder{color:var(--muted)}
-.search button{border:0;background:var(--coral);color:#fff;padding:0 22px;cursor:pointer;display:grid;place-items:center}
+.search button{flex:0 0 48px;width:48px;border:0;background:var(--coral);color:#fff;padding:0;cursor:pointer;display:grid;place-items:center}
 .search button:hover{background:var(--coral-press)}
-.icons{display:flex;gap:6px}
+.icons{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px;flex:0 1 auto;min-width:0}
 .icons a{position:relative;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--ink)}
 .icons a:hover{background:var(--cream)}
 .badge{position:absolute;top:3px;right:1px;min-width:18px;height:18px;border-radius:9px;background:var(--coral);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px}
 svg{display:block}
 /* navegación */
-.nav{background:var(--hdr);color:var(--ink);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.nav ul{display:flex;gap:8px;list-style:none;margin:0;padding:0}
-.nav li a{display:block;padding:13px 16px;font-size:14px;font-weight:500;color:var(--muted);border-bottom:2.5px solid transparent;transition:color .15s,border-color .15s}
+.nav{background:var(--hdr);color:var(--ink);border-bottom:1px solid var(--line);overflow-x:clip}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-width:0}
+.nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;min-width:0}
+.nav ul::-webkit-scrollbar{display:none}
+.nav li{flex:none}
+.nav li a{display:block;padding:13px 14px;font-size:14px;font-weight:500;color:var(--muted);border-bottom:2.5px solid transparent;white-space:nowrap;transition:color .15s,border-color .15s}
 .nav li a:hover{color:var(--ink);border-bottom-color:var(--line)}
 .nav li a[aria-current="page"]{color:var(--head);font-weight:700;border-bottom-color:var(--coral)}
 .cod{background:rgba(237,127,97,.14);color:var(--coral-tx);border:1px solid rgba(237,127,97,.35);font-weight:700;font-size:12.5px;padding:6px 14px;border-radius:999px;white-space:nowrap}
 .cod:hover{background:var(--coral);color:#fff;border-color:var(--coral)}
 .note{max-width:1200px;margin:32px auto;padding:0 20px;color:var(--muted);font-size:13px}
 @media (max-width:900px){
-.hdr .wrap{grid-template-columns:1fr auto;gap:12px 16px}
-.search{grid-column:1/-1;order:3;max-width:none}
+.hdr .wrap{gap:10px 10px;padding:10px 14px}
+.search{flex:1 0 100%;order:3;max-width:none;margin:0}
 .nav .wrap{display:block;padding:0}
-.nav ul{overflow-x:auto;padding:0 12px;scrollbar-width:none}
-.nav li a{padding:13px 14px;white-space:nowrap}
+.nav ul{padding:0 10px}
 .cod{display:none}
 .top nav a.opt{display:none}
 }
-@media (max-width:520px){.top .wrap{flex-direction:column;justify-content:center;gap:4px;padding:6px 20px;text-align:center}.brand .n b{font-size:21px}.brand img{height:42px}}
+@media (max-width:520px){.top .wrap{flex-direction:column;justify-content:center;gap:4px;padding:6px 20px;text-align:center}.brand img{height:38px}.icons{gap:5px}}
+@media (max-width:390px){.brand{gap:7px}.brand img{height:34px}.icons{gap:4px}}
 
 :root{--head:#2C5D76}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--head:#8FC0D9}}
@@ -328,7 +330,7 @@ body{background:var(--bg-page)}
 .ben li::before{content:"✓";flex:none;width:18px;height:18px;border-radius:50%;background:rgba(44,93,118,.14);color:var(--head);font-size:11px;font-weight:800;display:grid;place-items:center;margin-top:1px}
 .prices s{font-weight:500;font-size:13px;color:var(--muted);margin-left:6px}
 .p-usd s{font-size:14px}
-.acts{display:flex;gap:8px;margin-top:auto}.acts .btn{flex:1;text-align:center;padding:12px 10px}.acts .btn.alt{flex:0 0 auto;padding:12px 14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.acts .btn{flex:1;text-align:center;padding:12px 10px}.acts .btn.alt{flex:0 0 auto;padding:12px 14px}
 .btn.sm{padding:10px 14px;font-size:14px}
 .card .btn{width:auto}
 .wk{max-width:1200px;margin:40px auto 0;padding:0 20px}
@@ -337,7 +339,7 @@ body{background:var(--bg-page)}
 .wk h3{margin:0 0 8px;font-size:clamp(22px,3vw,30px);line-height:1.15;color:var(--head)}
 .wk .prices{margin:14px 0 4px}.wk .p-usd{font-size:30px!important}
 .save{display:inline-block;background:rgba(237,127,97,.16);color:var(--coral-tx);font-weight:800;font-size:13px;padding:3px 10px;border-radius:8px;margin:0 0 12px}
-.wk .acts{margin-top:16px;max-width:420px}
+.wk .acts{margin-top:16px;max-width:460px}
 .cmpx{max-width:1200px;margin:48px auto 0;padding:0 20px}
 .cmpx[hidden]{display:none}
 .cmpx>p{margin:0 0 18px;color:var(--muted)}
@@ -415,11 +417,11 @@ dialog.fi .fg{display:block}
 .mnav{display:none}
 @media (max-width:900px){
   body{padding-bottom:62px}
-  .mnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--hdr);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.08);justify-content:space-around;align-items:center;padding:max(4px,env(safe-area-inset-bottom,0px)) 0}
-  .mnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;font-size:10.5px;font-weight:600;color:var(--muted);text-decoration:none}
-  .mnav a[hidden]{display:none}
-  .mnav a:hover,.mnav a:focus-visible{color:var(--head)}.mnav a.active{color:var(--coral)}
-  .mnav svg{width:22px;height:22px}
+  .mnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--hdr);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.08);justify-content:space-around;align-items:center;padding:max(4px,env(safe-area-inset-bottom,0px)) 4px}
+  .mnav a,.mnav button{all:unset;box-sizing:border-box;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 3px;font-size:10.5px;font-weight:600;color:var(--muted);text-decoration:none;cursor:pointer;text-align:center;white-space:nowrap}
+  .mnav a[hidden],.mnav button[hidden]{display:none}
+  .mnav a:hover,.mnav a:focus-visible,.mnav button:hover,.mnav button:focus-visible{color:var(--head)}.mnav a.active,.mnav button.active{color:var(--coral)}
+  .mnav svg{width:22px;height:22px;flex:none}
   .ai-fab{bottom:max(72px,calc(env(safe-area-inset-bottom,0px) + 64px))}
   .ai-p{bottom:max(140px,calc(env(safe-area-inset-bottom,0px) + 132px))}
 }
@@ -715,11 +717,12 @@ dialog.wl::backdrop{background:rgba(11,17,23,.74);-webkit-backdrop-filter:blur(6
 .cmpx{padding:24px;border:1px solid var(--line);border-radius:24px;background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:var(--glass-sh)}
 .cmpx[hidden]{display:none}
 .banner-c{border-radius:26px}
-.mnav{background:var(--glass)!important;-webkit-backdrop-filter:saturate(1.5) blur(18px);backdrop-filter:saturate(1.5) blur(18px);box-shadow:0 -7px 28px rgba(17,34,47,.10)!important;border-color:var(--glass-b)!important;padding-left:max(8px,env(safe-area-inset-left,0px))!important;padding-right:max(8px,env(safe-area-inset-right,0px))!important}
-.mnav a{min-height:48px;border-radius:14px;transition:color .18s,background .18s}
-.mnav a.active{background:rgba(237,127,97,.09)}
+.mnav{background:var(--glass)!important;-webkit-backdrop-filter:saturate(1.5) blur(18px);backdrop-filter:saturate(1.5) blur(18px);box-shadow:0 -7px 28px rgba(17,34,47,.10)!important;border-color:var(--glass-b)!important;padding-left:max(6px,env(safe-area-inset-left,0px))!important;padding-right:max(6px,env(safe-area-inset-right,0px))!important}
+.mnav a,.mnav button{min-height:48px;border-radius:14px;transition:color .18s,background .18s}
+.mnav a.active,.mnav button.active{background:rgba(237,127,97,.09)}
 @media(max-width:760px){.hero-card{border-radius:23px}.hero .cta{gap:9px}.hero .btn{padding:12px 18px}.cat-b{width:116px;min-height:128px}.cat-b .c{width:48px;height:48px}.grid{grid-auto-columns:clamp(236px,76vw,286px)}.cmpx{padding:19px;border-radius:21px}}
-@media(max-width:520px){.hdr .wrap{padding-top:12px;padding-bottom:12px}.theme-toggle,.menu-ico{width:40px;height:40px;border-radius:13px}.hero{margin-top:15px}.hero-card{padding:28px 20px}.trust{gap:10px}.trust article{padding:14px;border-radius:16px}.mnav a{font-size:10px}}
+@media(max-width:520px){.hdr .wrap{padding:10px 12px}.theme-toggle,.menu-ico{width:38px;height:38px;border-radius:12px}.hero{margin-top:15px}.hero-card{padding:28px 20px}.trust{gap:10px}.trust article{padding:14px;border-radius:16px}.mnav a,.mnav button{font-size:10px}}
+@media(max-width:390px){.theme-toggle,.menu-ico,.cart-btn{width:36px;height:36px;padding:0;justify-content:center;border-radius:11px}}
 @media(prefers-reduced-motion:reduce){.theme-toggle,.menu-ico,.cat-b,.card,.trust article,.hero .btn{transition:none}}
 /* Menú hamburguesa (☰) visible en todas las vistas y estética vanguardista móvil */
 .menu-ico{all:unset;cursor:pointer;display:grid;width:42px;height:42px;border-radius:14px;border:1px solid var(--line);background:var(--glass);color:var(--head);place-items:center;flex:none;box-shadow:0 5px 15px rgba(20,35,46,.06);transition:border-color .18s,background-color .18s,transform .15s}
@@ -798,12 +801,13 @@ html[data-vista="app"][data-app-estado="invitado"] #btn-cuenta{display:none!impo
 html[data-vista="app"][data-app-estado="autenticado"] .app-gate,
 html[data-vista="app"][data-app-estado="autenticado"] .app-gbar,
 html[data-vista="app"][data-app-estado="autenticado"] .app-guest-btn-hdr{display:none!important}
-.app-gate{position:fixed;inset:0;z-index:85;overflow-y:auto;background:var(--bg-page);padding:max(20px,env(safe-area-inset-top,20px)) 16px max(28px,env(safe-area-inset-bottom,28px));align-items:flex-start;justify-content:center}
-.app-gate-card{width:min(440px,100%);margin:auto 0;background:var(--hdr);border:1px solid var(--line);border-radius:24px;padding:24px 20px;box-shadow:0 20px 56px rgba(14,24,34,.16);display:grid;gap:14px}
-.app-gate-hd{text-align:center;display:grid;gap:6px;justify-items:center}
-.app-gate-hd img{height:46px;width:auto}
+.app-gate{position:fixed;inset:0;z-index:85;overflow-y:auto;background:var(--bg-page);padding:max(20px,env(safe-area-inset-top,20px)) 16px max(24px,env(safe-area-inset-bottom,24px));align-items:center;justify-content:center}
+.app-gate-card{width:min(420px,100%);margin:auto;background:var(--hdr);border:1px solid var(--line);border-radius:24px;padding:24px 20px;box-shadow:0 20px 56px rgba(14,24,34,.18);display:grid;gap:12px}
+.app-gate-hd{text-align:center;display:grid;gap:6px;justify-items:center;margin-bottom:2px}
+.app-gate-hd img{height:44px;width:auto}
 .app-gate-hd b{font-family:var(--font-disp);font-size:21px;font-weight:800;color:var(--head);letter-spacing:-.02em}
-.app-gate-hd p{margin:0;font-size:13.5px;color:var(--muted);max-width:34ch}
+.app-gate-hd p{margin:0;font-size:13.5px;color:var(--muted);max-width:34ch;line-height:1.45}
+#app-gate-msg{margin:0}#app-gate-msg:empty{display:none}
 .app-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;background:var(--cream);border:1px solid var(--line);border-radius:14px}
 .app-tabs button{all:unset;cursor:pointer;text-align:center;padding:10px 8px;border-radius:11px;font-family:var(--font-disp);font-size:14px;font-weight:700;color:var(--muted)}
 .app-tabs button[aria-selected="true"]{background:var(--field);color:var(--head);box-shadow:0 3px 10px rgba(20,35,46,.08)}
@@ -812,21 +816,24 @@ html[data-vista="app"][data-app-estado="autenticado"] .app-guest-btn-hdr{display
 .app-ses-u{display:flex;align-items:center;gap:10px}.app-ses-u b{display:block;font-size:14.5px;color:var(--head)}.app-ses-u small{display:block;font-size:12px;color:var(--muted)}
 .app-ses-acts{display:grid;grid-template-columns:1fr auto;gap:8px}
 .app-panel{display:grid;gap:12px}.app-panel[hidden]{display:none}
-.app-div{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;font-weight:600;margin:2px 0}
+.app-div{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;font-weight:600;margin:0}
 .app-div::before,.app-div::after{content:"";flex:1;height:1px;background:var(--line)}
 .app-form{display:grid;gap:10px}
 .app-form label{display:block;font-size:13px;font-weight:600;color:var(--head)}
 .app-form input{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink)}
 .app-form input:focus{border-color:var(--coral);outline:0}
-.app-hint{display:block;margin-top:4px;font-size:12px;color:var(--muted);font-weight:400}
 .app-wa-box{display:grid;gap:10px;padding:14px;border-radius:16px;background:var(--cream);border:1.5px solid var(--coral)}
 .app-wa-box[hidden]{display:none}
 .app-wa-cod{display:block;text-align:center;font-family:var(--font-disp);font-size:20px;font-weight:800;letter-spacing:.08em;color:var(--head);background:var(--field);border:1px dashed var(--head);border-radius:10px;padding:8px}
-.app-guest-btn{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;text-align:center;padding:12px 14px;border-radius:12px;border:1.5px dashed var(--line);color:var(--head);font-size:13.5px;font-weight:700;background:transparent}
+.app-guest-btn{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;text-align:center;padding:11px 14px;border-radius:12px;border:1.5px dashed var(--line);color:var(--head);font-size:13.5px;font-weight:700;background:transparent}
 .app-guest-btn:hover{border-color:var(--coral);background:rgba(237,127,97,.07)}
-.app-gbar{align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;background:var(--warn-bg);color:var(--warn-ink);border-bottom:1px solid var(--warn-bd);font-size:13px;font-weight:600}
-.app-gbar button{border:0;background:var(--coral);color:#fff;font:inherit;font-size:12.5px;font-weight:700;padding:7px 13px;border-radius:999px;cursor:pointer;white-space:nowrap}
-.app-guest-btn-hdr{border:1.5px solid var(--coral);background:rgba(237,127,97,.12);color:var(--coral-tx);font:inherit;font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.app-gbar{position:fixed;left:14px;bottom:max(74px,calc(env(safe-area-inset-bottom,0px) + 68px));z-index:38;align-items:center;gap:8px;max-width:calc(100vw - 88px);padding:10px 15px;border-radius:999px;border:1.5px solid rgba(237,127,97,.55);background:var(--glass);-webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px);color:var(--head);font:inherit;font-size:12.5px;font-weight:700;line-height:1.25;cursor:pointer;box-shadow:0 10px 28px rgba(10,18,26,.22);transition:transform .16s,border-color .16s,background-color .16s}
+.app-gbar:hover{border-color:var(--coral);transform:translateY(-2px)}
+.app-gbar:active{transform:scale(.97)}
+.app-gbar-dot{width:8px;height:8px;border-radius:50%;background:var(--coral);flex:none;box-shadow:0 0 0 3px rgba(237,127,97,.22)}
+@media(min-width:901px){.app-gbar{left:50%;transform:translateX(-50%);bottom:max(20px,env(safe-area-inset-bottom,20px));max-width:calc(100vw - 32px)}.app-gbar:hover{transform:translateX(-50%) translateY(-2px)}}
+.app-guest-btn-hdr{border:1.5px solid var(--coral);background:rgba(237,127,97,.12);color:var(--coral-tx);font:inherit;font-size:12px;font-weight:700;padding:7px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;flex:none}
+@media(max-width:390px){.app-guest-btn-hdr{padding:6px 9px;font-size:11.5px}}
 .app-guest-cta{margin-top:14px;padding:14px;border:1.5px solid var(--coral);border-radius:14px;background:var(--cream);display:grid;gap:8px;text-align:center}
 .app-guest-cta b{font-size:15px;color:var(--head)}.app-guest-cta span{font-size:13px;color:var(--muted)}
 .app-g-bar{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;box-sizing:border-box;padding:12px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--field);color:var(--head);font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(20,35,46,.07);transition:border-color .15s,background-color .15s,transform .15s}
@@ -839,10 +846,8 @@ html[data-vista="app"][data-app-estado="autenticado"] .app-guest-btn-hdr{display
 .cart-btn:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .cart-cnt{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--coral);color:#fff;font-size:11.5px;font-weight:800;display:inline-grid;place-items:center;line-height:1}
 .cart-cnt[data-n="0"]{background:var(--muted);opacity:.75}
-@media(max-width:520px){.cart-btn{height:40px;padding:0 10px;border-radius:13px}.cart-btn .cart-tx{display:none}}
-.mnav .mnav-c{position:relative}
-.mnav .mnav-b{position:absolute;top:2px;right:calc(50% - 20px);min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--coral);color:#fff;font-size:10px;font-weight:800;display:inline-grid;place-items:center;line-height:1}
-.mnav .mnav-b[data-n="0"]{display:none}
+@media(max-width:520px){.cart-btn{height:38px;padding:0 9px;border-radius:12px}.cart-btn .cart-tx{display:none}}
+@media(max-width:390px){.cart-btn{width:36px;height:36px;padding:0;justify-content:center;border-radius:11px}}
 .acts-buy{display:grid;grid-template-columns:1fr;gap:8px;margin-top:auto}
 .acts-buy .acts{margin-top:0}
 .btn.cart-add{background:transparent;color:var(--head);border:1.5px solid var(--head);padding:11px 12px}
@@ -894,24 +899,22 @@ html[data-vista="app"][data-app-estado="autenticado"] .app-guest-btn-hdr{display
 <div class="aviso-iab" id="app-iab-in" hidden><b>Ábrelo en Chrome o Safari.</b> Google no permite iniciar sesión dentro de Instagram, TikTok o WhatsApp.<button class="btn alt" type="button" id="app-copy-in">Copiar enlace</button></div>
 <div class="app-g-wrap" id="app-g-wrap-in">
 <button type="button" class="app-g-bar" id="app-g-bar-in"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.9 1.5l2.7-2.6C16.9 3.3 14.7 2.4 12 2.4 6.7 2.4 2.4 6.7 2.4 12s4.3 9.6 9.6 9.6c5.5 0 9.2-3.9 9.2-9.4 0-.6-.1-1.1-.2-1.6H12z"/><path fill="#4285F4" d="M21.2 12.2c0-.6-.1-1.1-.2-1.6H12v3.9h5.5c-.3 1.4-1.1 2.5-2.3 3.3l3.5 2.7c2.1-1.9 2.5-4.7 2.5-8.3z"/><path fill="#FBBC05" d="M6.4 14.3A5.8 5.8 0 0 1 6 12c0-.8.1-1.6.4-2.3L2.8 7A9.6 9.6 0 0 0 2.4 12c0 1.6.4 3.1 1 4.4l3-2.1z"/><path fill="#34A853" d="M12 21.6c2.6 0 4.8-.9 6.4-2.4l-3.5-2.7c-.9.6-2 1-2.9 1-2.6 0-4.8-1.7-5.6-4.1l-3.1 2.4c1.6 3.4 5 5.8 8.7 5.8z"/></svg><span>Iniciar sesión con Google</span></button>
-<div id="app-g-in" class="g-btn" hidden></div>
 </div>
 <div class="app-div">o ingresa con tu celular venezolano</div>
 <form class="app-form" id="app-in-f" novalidate>
-<label>Teléfono celular<input id="app-in-tel" type="tel" inputmode="tel" maxlength="20" placeholder="0412-1234567" autocomplete="tel" required><span class="app-hint">Operadoras válidas: 0412, 0414, 0416, 0424 o 0426</span></label>
+<label>Teléfono celular<input id="app-in-tel" type="tel" inputmode="tel" maxlength="20" placeholder="0412-1234567" autocomplete="tel" required></label>
 <button type="submit" class="btn" id="app-in-go">Confirmar por WhatsApp</button>
 </form>
 </div>
 <div class="app-panel" id="app-panel-reg" role="tabpanel" aria-labelledby="app-tab-reg" hidden>
 <div class="app-g-wrap" id="app-g-wrap-reg">
 <button type="button" class="app-g-bar" id="app-g-bar-reg"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.9 1.5l2.7-2.6C16.9 3.3 14.7 2.4 12 2.4 6.7 2.4 2.4 6.7 2.4 12s4.3 9.6 9.6 9.6c5.5 0 9.2-3.9 9.2-9.4 0-.6-.1-1.1-.2-1.6H12z"/><path fill="#4285F4" d="M21.2 12.2c0-.6-.1-1.1-.2-1.6H12v3.9h5.5c-.3 1.4-1.1 2.5-2.3 3.3l3.5 2.7c2.1-1.9 2.5-4.7 2.5-8.3z"/><path fill="#FBBC05" d="M6.4 14.3A5.8 5.8 0 0 1 6 12c0-.8.1-1.6.4-2.3L2.8 7A9.6 9.6 0 0 0 2.4 12c0 1.6.4 3.1 1 4.4l3-2.1z"/><path fill="#34A853" d="M12 21.6c2.6 0 4.8-.9 6.4-2.4l-3.5-2.7c-.9.6-2 1-2.9 1-2.6 0-4.8-1.7-5.6-4.1l-3.1 2.4c1.6 3.4 5 5.8 8.7 5.8z"/></svg><span>Continuar con Google</span></button>
-<div id="app-g-reg" class="g-btn" hidden></div>
 </div>
 <div class="app-div">o regístrate con tu celular venezolano</div>
 <form class="app-form" id="app-reg-f" novalidate>
 <label>Nombre<input id="app-reg-nom" type="text" maxlength="50" placeholder="Tu nombre" autocomplete="given-name" required></label>
 <label>Apellido<input id="app-reg-ape" type="text" maxlength="50" placeholder="Tu apellido" autocomplete="family-name" required></label>
-<label>Celular venezolano<input id="app-reg-tel" type="tel" inputmode="tel" maxlength="20" placeholder="0412-1234567" autocomplete="tel" required><span class="app-hint">Solo líneas móviles 0412, 0414, 0416, 0424 o 0426</span></label>
+<label>Celular venezolano<input id="app-reg-tel" type="tel" inputmode="tel" maxlength="20" placeholder="0412-1234567" autocomplete="tel" required></label>
 <button type="submit" class="btn" id="app-reg-go">Registrarme y confirmar por WhatsApp</button>
 </form>
 </div>
@@ -927,7 +930,7 @@ html[data-vista="app"][data-app-estado="autenticado"] .app-guest-btn-hdr{display
 <button type="button" class="app-guest-btn" id="app-guest-go">Entrar como invitado (explorar la tienda)</button>
 </div>
 </section>
-<div class="app-gbar" id="app-gbar"><span>Modo invitado · Inicia sesión para comprar o editar tu perfil</span><button type="button" data-app-auth="reg">Registrarme / Ingresar</button></div>
+<button type="button" class="app-gbar" id="app-gbar" data-app-auth="reg"><span class="app-gbar-dot" aria-hidden="true"></span><span>Regresar para registrarme y comprar</span></button>
 <aside class="pwa" id="pwa" hidden role="region" aria-label="Instalar la app de Nexovia">
 <img src="assets/isotipo.png" alt="" width="30" height="25">
 <div class="pwa-t"><b>Descarga la app de Nexovia</b><span id="pwa-guia" hidden></span></div>
@@ -1049,9 +1052,9 @@ html[data-vista="app"][data-app-estado="autenticado"] .app-guest-btn-hdr{display
 <nav class="mnav" aria-label="Navegación inferior">
 <a href="#pago-contra-entrega" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12 12 3l9 9M5 10v10h14V10"/></svg>Inicio</a>
 <a href="#productos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Productos</a>
-<a href="#carrito" id="mnav-cart" class="mnav-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.2 10.5a2 2 0 0 0 2 1.5h7.8a2 2 0 0 0 2-1.5L21 7H6.2"/></svg>Carrito<span class="mnav-b" id="mnav-cart-cnt" data-n="0">0</span></a>
 <a href="#comparador" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg>Comparar</a>
 <a href="#rastreo" data-rastreo><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Rastrear</a>
+<button type="button" id="mnav-user" class="mnav-u"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span id="mnav-user-tx">Ingresar / Perfil</span></button>
 </nav>
 
 <dialog class="co" id="sh" aria-labelledby="sh-t">
@@ -1236,7 +1239,7 @@ baby:CAT_ICONS.bebes};
 
 
 const $ = (i) => document.getElementById(i);
-const _esAppVista = (() => { try { const sp = new URLSearchParams(location.search); return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true || sp.get('origen') === 'app'; } catch (e) { return false; } })();
+const _esAppVista = (() => { try { return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; } catch (e) { return false; } })();
 document.documentElement.dataset.vista = _esAppVista ? 'app' : 'web';
 const esAppVista = () => document.documentElement.dataset.vista === 'app';
 const APP_EST_KEY = 'nx-app-estado';
@@ -1857,11 +1860,11 @@ function guardarCarrito(lista) {
 function actualizarBadgeCarrito(lista) {
   const items = lista || leerCarrito();
   const n = items.reduce((s, it) => s + (Number(it.qty) || 0), 0);
-  [$('cart-cnt'), $('mnav-cart-cnt')].forEach((el) => {
-    if (!el) return;
+  const el = $('cart-cnt');
+  if (el) {
     el.textContent = String(n);
     el.dataset.n = String(n);
-  });
+  }
 }
 function maxItemCarrito(sku, varianteId) {
   const s = stk(sku); if (!s) return 10;
@@ -1968,7 +1971,6 @@ function abrirCheckoutCarrito() {
   form.elements.metodo_pago.value = 'contra_entrega'; refrescar(); total(); prefill(); pintarCoG(); dlg.showModal();
 }
 if ($('btn-cart')) $('btn-cart').onclick = abrirCarrito;
-if ($('mnav-cart')) $('mnav-cart').onclick = (e) => { e.preventDefault(); abrirCarrito(); };
 if ($('cart-x')) $('cart-x').onclick = () => cartDlg && cartDlg.close();
 if (cartDlg) {
   cartDlg.addEventListener('click', (e) => {
@@ -2130,8 +2132,14 @@ function avatarEl(u) { // foto propia o de Google; si no hay, un círculo con la
   const d = document.createElement('span'); d.className = 'av ini'; d.textContent = iniciales(u && u.nombre); return d;
 }
 function pintarCuenta() {
-  if (!sesion.cid && !sesion.usuario) { btnC.hidden = true; return; }
-  btnC.hidden = false; const u = sesion.usuario; btnC.textContent = ''; btnC.setAttribute('aria-haspopup', u ? 'menu' : 'dialog'); btnC.setAttribute('aria-expanded', 'false');
+  const u = sesion.usuario;
+  const mnu = $('mnav-user'), mnut = $('mnav-user-tx');
+  if (mnu && mnut) {
+    mnut.textContent = u ? 'Mi perfil' : 'Ingresar / Perfil';
+    mnu.setAttribute('aria-label', u ? 'Mi perfil' : 'Ingresar o ver perfil');
+  }
+  if (!sesion.cid && !u) { btnC.hidden = true; return; }
+  btnC.hidden = false; btnC.textContent = ''; btnC.setAttribute('aria-haspopup', u ? 'menu' : 'dialog'); btnC.setAttribute('aria-expanded', 'false');
   if (u) btnC.appendChild(avatarEl(u)); else btnC.insertAdjacentHTML('beforeend', '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>');
   const t = document.createElement('span'); t.className = 'tx'; t.textContent = u ? 'Mi cuenta' : 'Ingresar'; btnC.appendChild(t);
   if (!u) { cerrarMenu(); detenerPulso(); $('pa-banner').hidden = true; }
@@ -2168,8 +2176,8 @@ function montarGoogle(cont, msgEl, reintento) { // dibuja el botón de Google en
     msgEl.className = 'msg err'; msgEl.textContent = 'No pudimos cargar el acceso con Google. Revisa tu conexión o ábrelo en Chrome o Safari.';
   });
 }
-function pedirLogin(despues) {
-  if (esAppVista()) { pedirAuthApp('in'); return; }
+function pedirLogin(despues, forzarDialogo) {
+  if (esAppVista() && !forzarDialogo) { pedirAuthApp('in'); return; }
   tras = despues || null; $('lg-msg').textContent = ''; $('lg-msg').className = 'msg';
   $('lg-iab').hidden = !enApp; $('g-btn').hidden = enApp;
   if (!lg.open) lg.showModal();
@@ -2463,28 +2471,70 @@ rsF.addEventListener('submit', (e) => {
 /* ---------- App instalable (PWA) ---------- */
 if ('serviceWorker' in navigator && !local) window.addEventListener('load', () => navigator.serviceWorker.register('/service-worker.js').then((r) => { try { r.update(); } catch (e) {} }).catch(() => {}));
 const pwa = $('pwa'); let evInst = null;
+const APP_INST_KEY = 'nx-app-installed';
 const standalone = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+const appMarcadaInstalada = () => { try { return localStorage.getItem(APP_INST_KEY) === '1'; } catch (e) { return false; } };
+let appInstalada = standalone() || appMarcadaInstalada();
 const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const movil = /android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent) || ios;
 const descartada = () => { try { return Date.now() - Number(localStorage.getItem('nx-pwa-off') || 0) < 14 * 864e5; } catch (e) { return false; } };
-const descartar = () => { pwa.hidden = true; try { localStorage.setItem('nx-pwa-off', String(Date.now())); } catch (e) {} };
-function mostrarPWA() {
-  if (local || standalone() || descartada() || !pwa.hidden || (!evInst && !movil)) return;
+const ocultarAccesoInstalar = () => {
+  if (pwa) pwa.hidden = true;
+  if ($('pwa-top')) $('pwa-top').hidden = true;
+  if ($('mob-pwa')) $('mob-pwa').hidden = true;
+};
+const marcarAppInstalada = () => {
+  appInstalada = true;
+  try { localStorage.setItem(APP_INST_KEY, '1'); } catch (e) {}
+  ocultarAccesoInstalar();
+};
+const descartar = () => { if (pwa) pwa.hidden = true; try { localStorage.setItem('nx-pwa-off', String(Date.now())); } catch (e) {} };
+async function verificarAppInstalada() {
+  if (standalone() || appMarcadaInstalada()) { appInstalada = true; ocultarAccesoInstalar(); return true; }
+  if (navigator.getInstalledRelatedApps) {
+    try {
+      const rel = await navigator.getInstalledRelatedApps();
+      if (Array.isArray(rel) && rel.length > 0) { marcarAppInstalada(); return true; }
+    } catch (e) {}
+  }
+  return false;
+}
+async function mostrarPWA() {
+  if (local || appInstalada || standalone() || descartada() || !pwa || !pwa.hidden || (!evInst && !movil)) return;
+  if (await verificarAppInstalada()) return;
+  if (appInstalada || standalone() || descartada() || !pwa.hidden) return;
   $('pwa-guia').textContent = ios ? 'En iPhone/iPad: toca Compartir y luego «Añadir a pantalla de inicio».' : 'Abre el menú del navegador (⋮) y elige «Instalar app» o «Añadir a pantalla de inicio».';
   $('pwa-ok').textContent = evInst ? 'Instalar' : 'Cómo instalar'; pwa.hidden = false;
 }
-window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); evInst = e; setTimeout(mostrarPWA, 1500); });
-window.addEventListener('appinstalled', descartar);
-if (movil) setTimeout(mostrarPWA, 2500);
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault(); evInst = e;
+  try { localStorage.removeItem(APP_INST_KEY); } catch (err) {}
+  appInstalada = standalone();
+  if ($('pwa-top') && !standalone()) $('pwa-top').hidden = false;
+  if ($('mob-pwa') && !standalone()) $('mob-pwa').hidden = false;
+  setTimeout(mostrarPWA, 1500);
+});
+window.addEventListener('appinstalled', () => { marcarAppInstalada(); descartar(); });
+if (movil && !appInstalada) setTimeout(mostrarPWA, 2500);
 const instalar = async () => {
-  if (evInst) { evInst.prompt(); try { await evInst.userChoice; } catch (e) {} evInst = null; descartar(); $('pwa-top').hidden = true; if ($('mob-pwa')) $('mob-pwa').hidden = true; return; }
-  pwa.hidden = false; $('pwa-guia').hidden = false; // el navegador no permite instalar con un toque: se muestra la guía breve
+  if (evInst) {
+    evInst.prompt();
+    let accepted = false;
+    try { const ch = await evInst.userChoice; accepted = ch && ch.outcome === 'accepted'; } catch (e) {}
+    evInst = null;
+    if (accepted) marcarAppInstalada();
+    descartar();
+    return;
+  }
+  if (pwa) pwa.hidden = false;
+  if ($('pwa-guia')) $('pwa-guia').hidden = false; // el navegador no permite instalar con un toque: se muestra la guía breve
 };
-$('pwa-ok').onclick = instalar;
+if ($('pwa-ok')) $('pwa-ok').onclick = instalar;
 const pt = $('pwa-top'), mpwa = $('mob-pwa');
-if (pt && !standalone()) { pt.hidden = false; pt.onclick = (e) => { e.preventDefault(); instalar(); }; }
-if (mpwa && !standalone()) { mpwa.hidden = false; mpwa.onclick = () => { cerrarMobMenu(); instalar(); }; }
-$('pwa-x').onclick = descartar;
+if (pt && !appInstalada) { pt.hidden = false; pt.onclick = (e) => { e.preventDefault(); instalar(); }; }
+if (mpwa && !appInstalada) { mpwa.hidden = false; mpwa.onclick = () => { cerrarMobMenu(); instalar(); }; }
+if ($('pwa-x')) $('pwa-x').onclick = descartar;
+if (appInstalada) ocultarAccesoInstalar(); else verificarAppInstalada();
 /* ---------- Menú móvil (☰) de Vista web móvil ---------- */
 const mobMenu = $('mob-menu'), btnMenu = $('btn-menu'), mobX = $('mob-x');
 function abrirMobMenu() { if (!mobMenu) return; mobMenu.hidden = false; if (btnMenu) btnMenu.setAttribute('aria-expanded', 'true'); }
@@ -2512,6 +2562,12 @@ if (CONFIG.WHATSAPP) { const w = document.querySelector('.soc a[aria-label="What
     }, { rootMargin: '-40% 0px -50% 0px' });
     secs.forEach((s) => mIo.observe(s));
   }
+  const mnu = $('mnav-user');
+  if (mnu) mnu.onclick = () => {
+    if (esAppInvitado()) { pedirAuthApp('in'); return; }
+    if (sesion.usuario) { abrirPerfil(); return; }
+    pedirLogin();
+  };
 }
 /* ---------- Tema claro / oscuro ---------- */
 {
@@ -2545,22 +2601,13 @@ function ponerAppMsg(txt, esErr) {
 function montarGoogleApp(tab) {
   const esReg = tab === 'reg';
   const bar = $(esReg ? 'app-g-bar-reg' : 'app-g-bar-in');
-  const cont = $(esReg ? 'app-g-reg' : 'app-g-in');
-  if (enApp) { if (bar) bar.hidden = true; if (cont) cont.hidden = true; return; }
-  if (!sesion.cid) { if (bar) bar.hidden = false; if (cont) cont.hidden = true; return; }
-  if (!cont) return;
-  cont.hidden = false;
-  if (cont.dataset.gOk) { if (bar) bar.hidden = true; return; }
+  if (!bar) return;
+  if (enApp) { bar.hidden = true; return; }
+  bar.hidden = false;
+  if (!sesion.cid) return;
   cargarGSI().then(() => {
     if (!gsiOk) { google.accounts.id.initialize({ client_id: sesion.cid, callback: entrarGoogle, ux_mode: 'popup', auto_select: false }); gsiOk = true; }
-    cont.textContent = '';
-    google.accounts.id.renderButton(cont, { theme: 'filled_blue', size: 'large', text: 'continue_with', locale: 'es', shape: 'pill', width: anchoG(cont.parentNode), logo_alignment: 'left' });
-    cont.dataset.gOk = '1';
-    if (bar) bar.hidden = true;
-  }).catch(() => {
-    cont.hidden = true;
-    if (bar) bar.hidden = false;
-  });
+  }).catch(() => {});
 }
 function seleccionarTabApp(tab) {
   const esReg = tab === 'reg';
@@ -2629,7 +2676,7 @@ function actualizarAppUI() {
 if (esAppVista()) {
   if ($('app-tab-in')) $('app-tab-in').onclick = () => { ponerAppMsg(''); seleccionarTabApp('in'); };
   if ($('app-tab-reg')) $('app-tab-reg').onclick = () => { ponerAppMsg(''); seleccionarTabApp('reg'); };
-  [$('app-g-bar-in'), $('app-g-bar-reg')].forEach((bar, idx) => {
+  [$('app-g-bar-in'), $('app-g-bar-reg')].forEach((bar) => {
     if (!bar) return;
     bar.onclick = async () => {
       if (local) { ponerAppMsg('El acceso con Google funciona cuando la tienda está desplegada en Vercel.', false); return; }
@@ -2638,8 +2685,16 @@ if (esAppVista()) {
         try { const j = await getJSON(CONFIG.API_AUTH + '?accion=yo'); aplicarYo(j); } catch (e) {}
       }
       if (!sesion.cid) { ponerAppMsg('Google Sign-In aún no tiene clave configurada en este entorno. Usa tu celular venezolano o entra como invitado.', true); return; }
-      montarGoogleApp(idx === 1 ? 'reg' : 'in');
-      try { await cargarGSI(); google.accounts.id.prompt(); } catch (e) { ponerAppMsg('No pudimos abrir el acceso con Google. Revisa tu conexión o ábrelo en Chrome o Safari.', true); }
+      try {
+        await cargarGSI();
+        if (!gsiOk) { google.accounts.id.initialize({ client_id: sesion.cid, callback: entrarGoogle, ux_mode: 'popup', auto_select: false }); gsiOk = true; }
+        google.accounts.id.prompt((notif) => {
+          if (notif && (notif.isNotDisplayed() || notif.isSkippedMoment())) {
+            ponerAppMsg('');
+            pedirLogin(null, true);
+          }
+        });
+      } catch (e) { ponerAppMsg('No pudimos abrir el acceso con Google. Revisa tu conexión o ábrelo en Chrome o Safari.', true); }
     };
   });
   if ($('app-copy-in')) $('app-copy-in').onclick = () => { const b = $('app-copy-in'); (navigator.clipboard ? navigator.clipboard.writeText(location.href) : Promise.reject()).then(() => { b.textContent = '¡Enlace copiado!'; }).catch(() => { b.textContent = location.href; }); };

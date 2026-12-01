@@ -513,7 +513,7 @@ const detVar = { s: 200, j: { data: { id: 202, tipo_producto: 'variable', varian
   await t('index.html: renderiza "Antes y después" y oculta comparador + accesos hasta haber 2+ coincidentes', async () => {
     const idx = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
     si(/Antes y después en tu día a día/.test(idx) && /\.ad-c\.despues/.test(idx), 'falta bloque Antes y después en ficha');
-    si(/<section[^>]*id="comparador"[^>]*\bhidden\b/.test(idx) && /<a href="#comparador" hidden>/.test(idx) && /\.mnav a\[hidden\]\{display:none\}/.test(idx) && /\.cmpx\[hidden\]\{display:none\}/.test(idx), 'comparador debe iniciar oculto con sus enlaces');
+    si(/<section[^>]*id="comparador"[^>]*\bhidden\b/.test(idx) && /<a href="#comparador" hidden>/.test(idx) && /\.mnav a\[hidden\][^{]*\{display:none\}/.test(idx) && /\.cmpx\[hidden\]\{display:none\}/.test(idx), 'comparador debe iniciar oculto con sus enlaces');
     si(/const catsCmp = \(\) => categorias\.filter/.test(idx) && /links\.forEach\(\(a\) => \{ a\.hidden = !cats\.length; \}\)/.test(idx) && /cs\.classList\.add\('in'\)/.test(idx), 'comparador debe activarse/ocultarse automáticamente por coincidencia');
   });
   await t('bienvenida y diseño responsivo: bienvenida sin recuadro (móvil vertical / PC horizontal) con botón ×, banner de entrega y Open Graph consistente', async () => {
@@ -582,11 +582,17 @@ const detVar = { s: 200, j: { data: { id: 202, tipo_producto: 'variable', varian
   });
 
   out('\n== Galería horizontal, barra Google visible y Carrito de compras ==');
-  await t('index.html: galería secundaria horizontal (.vthumbs), barra visible de Google en app y carrito completo con Compra directa', async () => {
+  await t('index.html: galería secundaria horizontal (.vthumbs), un solo botón Google en app, separación navegador/PWA y carrito con Compra directa', async () => {
     const idx = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+    const man = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
     si(/\.vthumbs\{[^}]*display:flex;[^}]*flex-wrap:nowrap;[^}]*overflow-x:auto/.test(idx) && /\.fi-g>div\{min-width:0\}/.test(idx), '.vthumbs debe mostrarse en una sola fila horizontal deslizable');
-    si(/id="app-g-bar-in"/.test(idx) && /Iniciar sesión con Google/.test(idx) && /id="app-g-bar-reg"/.test(idx) && /montarGoogleApp/.test(idx), 'Vista app móvil debe mostrar barra visible de Iniciar sesión con Google');
-    si(/id="btn-cart"/.test(idx) && /id="cart-cnt"/.test(idx) && /id="mnav-cart"/.test(idx) && /id="cart-dlg"/.test(idx) && /id="co-cart-list"/.test(idx), 'faltan controles del carrito en cabecera, barra móvil y checkout');
+    si(/id="app-g-bar-in"/.test(idx) && /Iniciar sesión con Google/.test(idx) && /id="app-g-bar-reg"/.test(idx) && /montarGoogleApp/.test(idx) && !/id="app-g-in"/.test(idx) && !/id="app-g-reg"/.test(idx), 'Vista app móvil debe mostrar un solo botón Google por pestaña sin segundo botón azul');
+    si(!/Operadoras válidas:|Solo líneas móviles/.test(idx), 'no debe mostrar texto visible de operadoras permitidas bajo los campos de celular');
+    si(!/sp\.get\('origen'\)/.test(idx) && /display-mode: standalone/.test(idx) && /navigator\.standalone === true/.test(idx), 'Vista app móvil debe activarse estrictamente en PWA instalada (standalone) y nunca en navegador móvil');
+    si(/getInstalledRelatedApps/.test(idx) && /nx-app-installed/.test(idx) && man.start_url === '/' && Array.isArray(man.related_applications) && man.related_applications.length > 0, 'debe ocultar la pestaña de instalación cuando la app ya está instalada');
+    si(/id="app-gbar"[^>]*>.*Regresar para registrarme y comprar/.test(idx) && /\.app-gbar\{[^}]*position:fixed;/.test(idx), 'modo invitado debe mostrar píldora flotante discreta abajo');
+    si(/\.hdr\{[^}]*overflow-x:clip/.test(idx) && /\.hdr \.wrap\{display:flex;flex-wrap:wrap/.test(idx), 'cabecera debe envolver limpiamente sin colisiones ni recortes');
+    si(/id="btn-cart"/.test(idx) && /id="cart-cnt"/.test(idx) && !/id="mnav-cart"/.test(idx) && /id="mnav-user"/.test(idx) && /Ingresar \/ Perfil/.test(idx) && /id="cart-dlg"/.test(idx) && /id="co-cart-list"/.test(idx), 'carrito debe vivir en cabecera; barra móvil inferior debe tener Rastrear y botón Ingresar / Perfil en esquina inferior derecha');
     si(/data-add-cart="/.test(idx) && /Agregar al carrito/.test(idx) && /data-buy="/.test(idx) && /Comprar ahora/.test(idx), 'fichas y tarjetas deben mostrar Agregar al carrito y Comprar ahora');
     si(/const CART_KEY = 'nx-cart'/.test(idx) && /abrirCheckoutCarrito/.test(idx), 'lógica de carrito en localStorage y checkout unificado debe estar presente');
   });
