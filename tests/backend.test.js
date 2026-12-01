@@ -532,8 +532,10 @@ const detVar = { s: 200, j: { data: { id: 202, tipo_producto: 'variable', varian
     const rProd = await call(hPag, { query: { p: 'auricular-casco-bt57' }, headers: { host: 'nexoviastore.vercel.app' } });
     si(rProd.b.includes('og:image:url" content="https://nexoviastore.vercel.app/assets/auricular-casco-bt57.jpg"'), 'og:image:url debe actualizarse en /p/<sku>');
     si(/abrirBienvenida\(\)/.test(idx) && /skuEnUrl\(\)/.test(idx), 'modal de bienvenida debe respetar enlaces directos a producto');
-    si(/dataset\.vista/.test(idx) && /id="btn-menu"/.test(idx) && /id="mob-menu"/.test(idx) && /cta-box-top/.test(idx) && /data-nuevo-resena/.test(idx), 'Vista web móvil debe aislar menú ☰, botón único Nuevo producto y ficha sin recuadro superior duplicado');
-    si(/:root:not\(\[data-vista="app"\]\) \.cats-sec\{order:2/.test(idx) && /:root:not\(\[data-vista="app"\]\) \.cat\{order:3/.test(idx), 'Categorías y Catálogo deben ubicarse debajo del héroe en Vista web móvil');
+    si(/dataset\.vista/.test(idx) && /id="btn-menu"/.test(idx) && /id="mob-menu"/.test(idx) && /data-nuevo-resena/.test(idx), 'todas las vistas deben tener menú ☰ y botón único Nuevo producto');
+    si(!/<div class="top">/.test(idx) && !/<div class="hero-copy"><span class="eyebrow">/.test(idx) && !/<section class="trust/.test(idx) && !/cta-box-top/.test(idx), 'sin barra .top repetida, sin píldora eyebrow en hero, sin .trust en inicio y sin recuadro superior duplicado en ficha');
+    si(/id="btn-menu"[\s\S]*?<button class="theme-toggle" id="theme-toggle"/.test(idx) && /\.menu-ico\{[^}]*display:grid/.test(idx), 'ícono ☰ debe estar visible en todas las vistas justo antes del botón de tema');
+    si(/<section class="hero"[\s\S]*?<section class="cats-sec[\s\S]*?<section class="cat reveal" id="productos"/.test(idx), 'Categorías y Catálogo deben ubicarse inmediatamente debajo del hero en todas las vistas');
     for (const f of ['og-image.jpg', 'assets/bienvenida-nexovia.png', 'assets/bienvenida-nexovia-pc.png', 'assets/banner-contra-entrega.png', 'assets/hero-nexovia.jpg', 'assets/hero-nexovia-noche.jpg', 'assets/calentador-biberon-portatil.jpg', 'assets/calentador-biberon-portatil-uso.jpg', 'assets/calentador-biberon-portatil-medidas.png']) {
       si(fs.existsSync(path.join(root, f)), 'falta archivo ' + f);
     }
@@ -570,11 +572,11 @@ const detVar = { s: 200, j: { data: { id: 202, tipo_producto: 'variable', varian
     eq([mpRes.s, mpRes.j.pedidos.length, mpRes.j.pedidos[0].referencia], [200, 1, ord.j.referencia]);
     delete process.env.REQUIERE_CUENTA; delete process.env.GOOGLE_CLIENT_ID;
   });
-  await t('index.html Vista app móvil: pantalla inicial exclusiva, modo invitado solo lectura y reinicio al salir', async () => {
+  await t('index.html Vista app móvil: pantalla inicial exclusiva, modo invitado con página completa (bloquea solo perfil y compra) y reinicio al salir', async () => {
     const idx = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
     si(/id="app-gate"/.test(idx) && /id="app-gbar"/.test(idx) && /id="app-guest-go"/.test(idx), 'faltan elementos del gate y modo invitado de Vista app móvil');
     si(/html\[data-vista="app"\]\[data-app-estado="bloqueado"\] \.app-gate\{display:flex!important\}/.test(idx), 'gate debe mostrarse exclusivo en estado bloqueado');
-    si(/html\[data-vista="app"\]\[data-app-estado="invitado"\].*\[data-buy\]/s.test(idx) && /if \(esAppInvitado\(\)\) \{ pedirAuthApp/.test(idx), 'modo invitado debe ocultar compras y bloquear abrir()');
+    si(!/html\[data-vista="app"\]\[data-app-estado="invitado"\] \.hero/.test(idx) && /if \(esAppInvitado\(\)\) \{ pedirAuthApp\('reg', 'Regístrate o inicia sesión para poder comprar\.'\)/.test(idx) && /if \(esAppInvitado\(\)\) \{ pedirAuthApp\('reg', 'Inicia sesión o regístrate para ver o modificar tu perfil\.'\)/.test(idx), 'modo invitado debe mostrar la página completa y bloquear únicamente compras y perfil');
     si(/sessionStorage\.getItem\(APP_EST_KEY\)/.test(idx) && /if \(esAppVista\(\) && leerAppEstado\(\) === 'bloqueado'\) return/.test(idx), 'estado de app debe usar sessionStorage para reiniciar al salir por completo y no mostrar bienvenida sobre el gate');
     si(/412\|414\|416\|424\|426/.test(idx), 'validación venezolana 0412/0414/0416/0424/0426 debe estar presente en Vista app móvil');
   });
