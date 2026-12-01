@@ -3,9 +3,12 @@
   "short_name": "Nexovia",
   "description": "Gadgets y accesorios tech con Pago Contra Entrega en Venezuela.",
   "id": "/",
-  "start_url": "/?origen=app",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "related_applications": [
+    { "platform": "webapp", "url": "https://nexoviastore.vercel.app/manifest.webmanifest" }
+  ],
   "orientation": "portrait",
   "lang": "es-VE",
   "dir": "ltr",
