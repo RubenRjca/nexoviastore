@@ -530,6 +530,8 @@ const detVar = { s: 200, j: { data: { id: 202, tipo_producto: 'variable', varian
     const rProd = await call(hPag, { query: { p: 'auricular-casco-bt57' }, headers: { host: 'nexoviastore.vercel.app' } });
     si(rProd.b.includes('og:image:url" content="https://nexoviastore.vercel.app/assets/auricular-casco-bt57.jpg"'), 'og:image:url debe actualizarse en /p/<sku>');
     si(/abrirBienvenida\(\)/.test(idx) && /skuEnUrl\(\)/.test(idx), 'modal de bienvenida debe respetar enlaces directos a producto');
+    si(/dataset\.vista/.test(idx) && /id="btn-menu"/.test(idx) && /id="mob-menu"/.test(idx) && /cta-box-top/.test(idx) && /data-nuevo-resena/.test(idx), 'Vista web móvil debe aislar menú ☰, botón único Nuevo producto y ficha sin recuadro superior duplicado');
+    si(/:root:not\(\[data-vista="app"\]\) \.cats-sec\{order:2/.test(idx) && /:root:not\(\[data-vista="app"\]\) \.cat\{order:3/.test(idx), 'Categorías y Catálogo deben ubicarse debajo del héroe en Vista web móvil');
     for (const f of ['og-image.jpg', 'assets/bienvenida-nexovia.png', 'assets/bienvenida-nexovia-pc.png', 'assets/banner-contra-entrega.png', 'assets/hero-nexovia.jpg', 'assets/hero-nexovia-noche.jpg']) {
       si(fs.existsSync(path.join(root, f)), 'falta archivo ' + f);
     }
